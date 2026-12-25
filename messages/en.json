@@ -3,7 +3,7 @@
     "title": "TAY KANOM THAI: Thai sweets and snacks, made at home",
     "description": "Thai sweets and snacks, made at home. Choose a ready-made box, build your own or pick single pieces, and collect them at our market stall."
   },
-  "Draft": { "text": "Draft: descriptions, prices, portions, allergens, market days and shop details are examples" },
+  "Draft": { "text": "Draft: all details, allergens included, are examples until the shop confirms them. Online orders aren’t open yet." },
   "Notice": {
     "text": "Order by {deadline} for the market on {day}",
     "none": "The next market days are coming soon",
@@ -45,7 +45,7 @@
   "Boxes": {
     "accent": "กล่องจัดให้แล้ว",
     "title": "Ready-made boxes",
-    "note": "Fixed price, chosen by us.",
+    "note": "Fixed price, and we choose what goes in.",
     "link": "Rather choose your own?",
     "pieces": "{count} pieces"
   },

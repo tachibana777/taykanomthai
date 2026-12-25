@@ -1,9 +1,9 @@
 {
   "Meta": {
     "title": "TAY KANOM THAI: dolci e stuzzichini thailandesi fatti in casa",
-    "description": "Dolci e stuzzichini thailandesi fatti in casa. Scegli una scatola pronta, componi la tua o prendi pezzi singoli, e ritiri al nostro banco al mercato."
+    "description": "Dolci e stuzzichini thailandesi fatti in casa. Scegli una scatola pronta, componi la tua o prendi pezzi singoli, e ritira tutto al nostro banco al mercato."
   },
-  "Draft": { "text": "Bozza: descrizioni, prezzi, porzioni, allergeni, giorni di mercato e dati del negozio sono esempi" },
+  "Draft": { "text": "Bozza: tutti i dati, allergeni compresi, sono esempi in attesa di conferma dal negozio. Gli ordini online non sono ancora aperti." },
   "Notice": {
     "text": "Prenota entro {deadline} per il mercato di {day}",
     "none": "Presto i prossimi giorni di mercato",
@@ -45,7 +45,7 @@
   "Boxes": {
     "accent": "กล่องจัดให้แล้ว",
     "title": "Scatole già pronte",
-    "note": "Prezzo fisso, scelte da noi.",
+    "note": "Prezzo fisso, il contenuto lo scegliamo noi.",
     "link": "Preferisci scegliere tu?",
     "pieces": "{count} pezzi"
   },
@@ -117,7 +117,7 @@
     "ingredients": "Ingredienti",
     "allergens": "Allergeni",
     "storage": "Conservazione",
-    "toConfirm": "Da confermare con il negozio",
+    "toConfirm": "In attesa di conferma dal negozio",
     "days": "Disponibile per il ritiro",
     "noDays": "Per ora nessun mercato in cui ritirarlo",
     "addToBasket": "Aggiungi al carrello",
@@ -165,7 +165,7 @@
     "keepQ": "Quanto si conservano i prodotti?",
     "keepA": "Dipende dal prodotto: durata e conservazione sono scritte in ogni scheda.",
     "allergyQ": "Come faccio se ho un’allergia?",
-    "allergyA": "Gli allergeni sono scritti su ogni prodotto. Se hai un’allergia, scrivici prima di ordinare: ti rispondiamo prima di preparare.",
+    "allergyA": "Gli allergeni sono scritti su ogni prodotto. Se hai un’allergia, scrivici prima di ordinare: ti rispondiamo prima di preparare l’ordine.",
     "changeQ": "Posso cambiare o annullare l’ordine?",
     "changeA": "Sì, fino all’ultimo giorno utile per ordinare. Lo trovi accanto a ogni giorno di mercato.",
     "deliverQ": "Consegnate anche a casa?",
@@ -201,7 +201,7 @@
     "emptyText": "Aggiungi una scatola o qualcosa dal menù.",
     "toMenu": "Vai al menù",
     "box": "Scatola {name}",
-    "each": "{price} l’uno",
+    "each": "{price} cad.",
     "added": "{name} è nel carrello",
     "when": "Quando ritiri?",
     "otherDay": "Non disponibile {day}. Scegli un altro giorno o toglilo.",

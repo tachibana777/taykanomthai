@@ -75,7 +75,7 @@ const ALWAYS: Omit<Item, 'days'>[] = [
     id: 'med-khanun', name: 'Med khanun', nameTh: 'เม็ดขนุน', short: same('Med khanun', 'เม็ดขนุน'), category: 'sweet', first: true, tall: true,
     text: { it: 'Pasta di fagioli mungo lucidata con tuorlo e sciroppo', th: 'ถั่วกวนชุบไข่แดง เคลือบน้ำเชื่อมเงาวาว', en: 'Mung bean paste in a glossy coat of egg yolk and syrup' },
     story: {
-      it: 'Si chiamano come i semi di jackfruit, a cui somigliano. Pasta liscia di fagioli mungo, passata nel tuorlo e cotta nello sciroppo finché è lucida.',
+      it: 'Si chiamano come i semi di jackfruit, a cui somigliano. Pasta liscia di fagioli mungo, passata nel tuorlo e cotta nello sciroppo finché non diventa lucida.',
       th: 'ชื่อมาจากเม็ดขนุนเพราะหน้าตาคล้ายกัน ถั่วกวนเนื้อเนียนชุบไข่แดง แล้วต้มในน้ำเชื่อมจนเงาวาว',
       en: 'Named after the jackfruit seeds they look like. Smooth mung bean paste, dipped in egg yolk and simmered in syrup until glossy.',
     },
@@ -89,12 +89,12 @@ const ALWAYS: Omit<Item, 'days'>[] = [
   },
   {
     id: 'curry-puff', name: 'Curry puff', nameTh: 'กะหรี่พัฟ', short: same('Curry puff', 'กะหรี่พัฟ'), category: 'snack', first: true,
-    text: { it: 'Sfoglia croccante a spirale con ripieno al curry', th: 'แป้งกรอบวนเป็นชั้น ไส้ผงกะหรี่', en: 'Crisp spiral pastry with a curry filling' },
+    text: { it: 'Sfoglia croccante a spirale con ripieno al curry', th: 'แป้งกรอบวนเป็นชั้น ไส้ผัดผงกะหรี่', en: 'Crisp spiral pastry with a curry filling' },
     portion: [1, 'piece'], allergens: ['gluten'], price: 250,
   },
   {
     id: 'look-chin', name: 'Look chin', nameTh: 'ลูกชิ้น', category: 'snack', soldOut: true,
-    text: { it: 'Polpettine elastiche fatte in casa, per la zuppa o la griglia', th: 'ลูกชิ้นทำเองเนื้อเด้ง ใส่น้ำซุปหรือย่างก็ได้', en: 'Bouncy homemade meatballs, for soup or the grill' },
+    text: { it: 'Polpettine sode fatte in casa, per la zuppa o la griglia', th: 'ลูกชิ้นทำเองเนื้อเด้ง ใส่น้ำซุปหรือย่างก็ได้', en: 'Bouncy homemade meatballs, for soup or the grill' },
     portion: [10, 'piece'], allergens: null, price: 500,
   },
   {
@@ -148,17 +148,17 @@ const SOME_DAYS: Item[] = [
   {
     id: 'kheng', name: 'Kanom kheng sai kem', nameTh: 'ขนมเข่งไส้เค็ม', category: 'sweet',
     text: { it: 'Tortino di riso glutinoso con ripieno salato, nel cestino di foglia', th: 'แป้งข้าวเหนียวไส้เค็ม นึ่งในกระทงใบตอง', en: 'Sticky rice cake with a savoury filling, in a leaf cup' },
-    portion: [1, 'piece'], allergens: [], price: 250, days: ['2027-01-17', '2027-01-24'],
+    portion: [1, 'piece'], allergens: null, price: 250, days: ['2027-01-17', '2027-01-24'],
   },
   {
     id: 'jo-kai', name: 'Jo kai tod', nameTh: 'จ๊อไก่ทอด', category: 'snack', first: true,
     text: { it: 'Involtini di pollo fritti nella pelle di tofu, con salsa', th: 'จ๊อไก่ห่อฟองเต้าหู้ทอดกรอบ พร้อมน้ำจิ้ม', en: 'Fried chicken rolls in crisp tofu skin, with dipping sauce' },
-    portion: [5, 'piece'], allergens: ['soy'], price: 500, days: ['2027-01-16', '2027-01-24'],
+    portion: [5, 'piece'], allergens: null, price: 500, days: ['2027-01-16', '2027-01-24'],
   },
   {
     id: 'salapao', name: 'Salapao moo sap', nameTh: 'ซาลาเปาหมูสับ', category: 'snack',
     text: { it: 'Panino al vapore ripieno di carne di maiale', th: 'ซาลาเปานึ่งไส้หมูสับ', en: 'Steamed bun filled with minced pork' },
-    portion: [1, 'piece'], allergens: ['gluten'], price: 300, days: ['2027-01-17'],
+    portion: [1, 'piece'], allergens: null, price: 300, days: ['2027-01-17'],
   },
   {
     id: 'moo-yor', name: 'Moo yor', nameTh: 'หมูยอ', category: 'snack',
@@ -168,12 +168,12 @@ const SOME_DAYS: Item[] = [
   {
     id: 'pla-sen', name: 'Pla sen', nameTh: 'ปลาเส้น', category: 'snack',
     text: { it: 'Rotolini dorati di pesce, da sgranocchiare o per la zuppa', th: 'ปลาเส้นสีทอง กินเล่นหรือใส่น้ำซุป', en: 'Golden fish rolls, for snacking or for soup' },
-    portion: [3, 'roll'], allergens: ['fish'], price: 500, days: ['2027-01-24'],
+    portion: [3, 'roll'], allergens: null, price: 500, days: ['2027-01-24'],
   },
   {
     id: 'krapow', name: 'Pad krapow', nameTh: 'ข้าวกะเพราไข่ดาว', category: 'rice',
-    text: { it: 'Riso con carne macinata piccante, basilico thailandese e uovo fritto', th: 'ข้าวราดผัดกะเพรารสจัด กับไข่ดาว', en: 'Rice with spicy minced meat, holy basil and a fried egg' },
-    portion: [1, 'plate'], allergens: ['egg'], price: 850, days: ['2027-01-24'],
+    text: { it: 'Riso con carne macinata piccante, basilico sacro e uovo fritto', th: 'ข้าวราดผัดกะเพรารสจัด กับไข่ดาว', en: 'Rice with spicy minced meat, holy basil and a fried egg' },
+    portion: [1, 'plate'], allergens: null, price: 850, days: ['2027-01-24'],
   },
 ];
 
