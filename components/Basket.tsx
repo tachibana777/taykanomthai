@@ -81,7 +81,7 @@ function Drawer() {
                         <Photo id={picture} sizes="72px" />
                       </span>
                       {/* The − 1 + buttons go under the words when these do not get this much room beside them */}
-                      <div className={`min-w-0 grow ${thing.kind === 'custom' ? 'basis-50' : 'basis-25'}`}>
+                      <div className={`min-w-0 grow ${thing.kind === 'custom' ? 'basis-48' : 'basis-25'}`}>
                         <h3 className="type-name">{name}</h3>
                         {(qty === 1 || thing.kind === 'custom') && <p className="type-small text-ink-soft">{detail}</p>}
                         {qty > 1 && <p className="type-small text-ink-soft">{t('each', { price: price(thing.price, locale) })}</p>}

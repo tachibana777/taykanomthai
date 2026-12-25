@@ -64,7 +64,7 @@ export function Buy({ product, name, kind, short, className = '', children }: { 
               addToBasket(product);
             }}
             aria-label={t('addName', { name })}
-            className={`${button(kind)} ${className}`}
+            className={`${button(kind)} ${short ? 'max-sm:px-3' : ''} ${className}`}
           >
             {short && <span className="sm:hidden">{t('addShort')}</span>}
             <span className={short ? 'hidden sm:inline' : ''}>{t('add')}</span>
