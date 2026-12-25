@@ -61,13 +61,13 @@
   font: 800 1.5rem / 1.35 var(--display);
 }
 @utility type-name {
-  font: 700 1.125rem / 1.55 var(--display);
+  font: 800 1.125rem / 1.55 var(--display);
 }
 @utility type-accent {
-  font: 700 clamp(1.1875rem, 0.98rem + 0.857vw, 1.75rem) / 1.57 var(--display);
+  font: 800 clamp(1.1875rem, 0.98rem + 0.857vw, 1.75rem) / 1.57 var(--display);
 }
 @utility type-accent-small {
-  font: 700 1.1875rem / 1.58 var(--display);
+  font: 800 1.1875rem / 1.58 var(--display);
 }
 @utility type-lead {
   font: 400 clamp(1rem, 0.907rem + 0.381vw, 1.25rem) / 1.6 var(--text);
@@ -137,8 +137,15 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
+  body {
+    background: var(--color-paper);
+  }
   html:has(dialog[open]) {
     overflow: hidden;
+  }
+  /* The place left empty by the scrollbar takes the colour of the dimmed page. Next to the basket it stays white, like the basket. */
+  html:has([aria-labelledby="item-title"][open]) {
+    background: color-mix(in srgb, var(--color-leaf-900) 78%, var(--color-paper));
   }
   h1,
   h2,

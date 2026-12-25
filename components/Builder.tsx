@@ -103,7 +103,7 @@ export function Builder() {
               <p className="type-label-small text-yolk-400">{t('progress', { filled: chosen.length, size })}</p>
             </div>
             <PriceTag cents={CUSTOM_PRICE[size]} size="large" />
-            <div className="flex grow justify-end gap-2.5 lg:grow-0">
+            <div className="flex grow flex-wrap justify-end gap-2.5 lg:grow-0">
               <button type="button" disabled={full} onClick={() => setSpaces(fillBox(spaces, BUILD))} className={`${button('light', 'large')} grow lg:border-[1.5px] lg:border-ink`}>
                 {t('fill')}
               </button>

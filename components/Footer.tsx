@@ -45,12 +45,12 @@ export function Footer() {
           </div>
         </div>
         <p className="type-body sm:hidden">{contact('phone', { name: SHOP.facebook.name })}</p>
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 type-small sm:hidden">
+        <ul className="flex flex-wrap items-center gap-x-5 type-small sm:hidden">
           <li>
-            <a href="#markets">{t('markets')}</a>
+            <a href="#markets" className="inline-block py-1">{t('markets')}</a>
           </li>
           <li>
-            <a href="#menu">{t('allergens')}</a>
+            <a href="#menu" className="inline-block py-1">{t('allergens')}</a>
           </li>
           <li>{t('terms')}</li>
           <li>{t('privacy')}</li>
@@ -61,7 +61,7 @@ export function Footer() {
           <ul className="hidden gap-3.5 sm:flex">
             {LOCALES.map((language) => (
               <li key={language} lang={language}>
-                <Link href="/" locale={language} hrefLang={language} className="rounded underline-offset-4 hover:underline">
+                <Link href="/" locale={language} hrefLang={language} className="-my-1 inline-block min-w-6 rounded py-1 text-center underline-offset-4 hover:underline">
                   {LANGUAGES[language]}
                 </Link>
               </li>

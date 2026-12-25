@@ -28,7 +28,7 @@ export function Header() {
       <div className="mx-auto flex h-17 max-w-[calc(82rem+2*var(--side))] items-center justify-between gap-3 pr-2 pl-3 min-[390px]:pr-3 min-[390px]:pl-4 sm:px-(--side) lg:h-22">
         <a href="#top" aria-label="TAY KANOM THAI" className="flex items-center gap-1.5 rounded-full lg:gap-3.5">
           <Image src="/images/brand/logo.png" alt="" width={64} height={64} className="size-10 min-[390px]:size-11 lg:size-16" />
-          <span aria-hidden="true" className="flex gap-[.3em] type-name text-[clamp(.8125rem,4.1vw,1rem)]! whitespace-nowrap lg:text-[1.5rem]!">
+          <span aria-hidden="true" className="flex gap-[.3em] max-[359px]:hidden type-name text-[clamp(.8125rem,4.1vw,1rem)]! whitespace-nowrap lg:text-[1.5rem]!">
             <span className="text-raspberry-500">TAY</span>
             <span className="text-purple-700">KANOM</span>
             <span className="text-leaf-600">THAI</span>

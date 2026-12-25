@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BUILD } from '../data/boxes.ts';
 import { MARKETS } from '../data/markets.ts';
-import { MENU } from '../data/menu.ts';
-import { add, boxKey, clean, count, customKey, itemKey, problem, product, setQuantity, total, type Line } from '../lib/basket.ts';
+import { MENU, findItem } from '../data/menu.ts';
+import { add, allergensOf, boxKey, clean, count, customKey, itemKey, problem, product, setQuantity, total, type Line } from '../lib/basket.ts';
 import { badge, deadline, fullDay, todayInItaly } from '../lib/dates.ts';
 import { fillBox } from '../lib/fill.ts';
 import { bookable, upcoming } from '../lib/markets.ts';
@@ -62,6 +62,13 @@ test('an item sold on some days cannot be picked up on another day', () => {
   assert.equal(problem(itemKey('chan'), '2027-01-16'), null);
   assert.equal(problem(itemKey('look-chin'), '2027-01-16'), 'soldOut');
   assert.equal(problem(boxKey('party'), '2027-01-16'), null);
+});
+
+test('a box contains the allergens of everything in it, and is unconfirmed when one item is', () => {
+  const items = (...ids: string[]) => ids.map((id) => findItem(id)!);
+  assert.deepEqual(allergensOf(items('chan', 'pia', 'med-khanun')), ['egg', 'gluten', 'sesame']);
+  assert.deepEqual(allergensOf(items('chan', 'tom')), []);
+  assert.equal(allergensOf(items('pia', 'sai-krok')), null);
 });
 
 test('prices are written the way each language reads them', () => {

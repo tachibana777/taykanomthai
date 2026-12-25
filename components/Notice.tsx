@@ -15,7 +15,7 @@ export function Notice({ next }: { next: Market | undefined }) {
       <p className="flex flex-wrap justify-center gap-x-4 bg-leaf-900 px-4 py-2.5 text-center text-paper [--ring:var(--color-yolk-400)]">
         <span className="type-tiny sm:hidden">{line('short')}</span>
         <span className="hidden type-label-small sm:inline">{line('long')}</span>
-        <a href="#markets" className="hidden rounded type-label-small text-yolk-400 underline-offset-4 hover:underline sm:inline">
+        <a href="#markets" className="-my-1 hidden rounded py-1 type-label-small text-yolk-400 underline-offset-4 hover:underline sm:inline-block">
           {t('link')}
         </a>
       </p>

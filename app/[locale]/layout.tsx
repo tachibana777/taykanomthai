@@ -8,7 +8,8 @@ import { SHOP } from '@/data/shop';
 import { routing } from '@/i18n/routing';
 import '../globals.css';
 
-const playpen = Playpen_Sans_Thai({ subsets: ['latin', 'thai'], variable: '--font-playpen', adjustFontFallback: false });
+// One weight only: 126 KB instead of 308 KB for the file with all weights.
+const playpen = Playpen_Sans_Thai({ weight: '800', subsets: ['latin', 'thai'], variable: '--font-playpen', adjustFontFallback: false });
 const plex = IBM_Plex_Sans_Thai_Looped({ weight: ['400', '600'], subsets: ['latin', 'thai'], variable: '--font-plex' });
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };

@@ -38,7 +38,7 @@ function BoxCard({ box }: { box: Box }) {
   const pieces = t('pieces', { count: box.size });
   return (
     <li className="flex items-center gap-3 rounded-[20px] bg-paper px-2.5 py-3 sm:flex-col sm:items-stretch sm:gap-4 sm:rounded-3xl sm:p-5 xl:p-4 wide:p-5">
-      <div className="w-24 shrink-0 min-[390px]:w-29 sm:flex sm:h-[234px] sm:w-full sm:items-center sm:justify-center">
+      <div className="w-20 shrink-0 min-[360px]:w-24 min-[390px]:w-29 sm:flex sm:h-[234px] sm:w-full sm:items-center sm:justify-center">
         <Tray box={box} />
       </div>
       <div className="flex min-w-0 grow flex-col">
