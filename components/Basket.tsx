@@ -48,6 +48,12 @@ function Drawer() {
   const { open, lines } = useShop();
   const { chosen } = useMarkets();
   const title = useRef<HTMLHeadingElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  /** A line goes away at zero, and its buttons with it: the name of the line after it takes the keyboard focus, or the title when none is left. */
+  const leave = (line: number) => {
+    const names = list.current?.querySelectorAll('h3');
+    (names?.[line + 1] ?? names?.[line - 1] ?? title.current)?.focus({ preventScroll: true });
+  };
   return (
     <Dialog open={open === 'basket'} onClose={closeBasket} labelledBy="basket-title" className="mr-0 ml-auto h-dvh max-h-none w-full max-w-none sm:max-w-[680px]">
       <div className="flex h-full flex-col gap-6.5 overflow-y-auto px-(--side) pt-3.5 pb-7 sm:gap-7 sm:px-10 sm:pt-8.5 sm:pb-10">
@@ -68,8 +74,8 @@ function Drawer() {
           </div>
         ) : (
           <>
-            <ul>
-              {lines.map(({ key, qty }) => {
+            <ul ref={list}>
+              {lines.map(({ key, qty }, line) => {
                 const thing = product(key);
                 if (!thing) return null;
                 const { name, detail, picture } = words(thing);
@@ -82,7 +88,9 @@ function Drawer() {
                       </span>
                       {/* The − 1 + buttons go under the words when these do not get this much room beside them */}
                       <div className={`min-w-0 grow ${thing.kind === 'custom' ? 'basis-48' : 'basis-25'}`}>
-                        <h3 className="type-name">{name}</h3>
+                        <h3 tabIndex={-1} className="type-name">
+                          {name}
+                        </h3>
                         {(qty === 1 || thing.kind === 'custom') && <p className="type-small text-ink-soft">{detail}</p>}
                         {qty > 1 && <p className="type-small text-ink-soft">{t('each', { price: price(thing.price, locale) })}</p>}
                         <p className="type-label">{price(thing.price * qty, locale)}</p>
@@ -91,8 +99,8 @@ function Drawer() {
                         name={name}
                         qty={qty}
                         onChange={(next) => {
+                          if (next === 0) leave(line);
                           changeQuantity(key, next);
-                          if (next === 0) title.current?.focus(); // the line is gone, so the title takes the keyboard focus
                         }}
                         className="ml-auto"
                       />

@@ -38,8 +38,8 @@ function BoxCard({ box }: { box: Box }) {
   const { name, second, secondLang } = boxNames(box, locale);
   const pieces = t('pieces', { count: box.size });
   return (
-    <li className="flex items-center gap-3 rounded-[20px] bg-paper px-2.5 py-3 sm:flex-col sm:items-stretch sm:gap-4 sm:rounded-3xl sm:p-5 xl:p-4 wide:p-5">
-      <div className="w-20 shrink-0 min-[360px]:w-24 min-[390px]:w-29 sm:flex sm:h-[234px] sm:w-full sm:items-center sm:justify-center">
+    <li className="flex items-center gap-2.5 rounded-[20px] bg-paper px-2.5 py-3 sm:flex-col sm:items-stretch sm:gap-4 sm:rounded-3xl sm:p-5 xl:p-4 wide:p-5">
+      <div className="w-20 shrink-0 min-[375px]:w-24 min-[390px]:w-28 sm:flex sm:h-[234px] sm:w-full sm:items-center sm:justify-center">
         <Tray box={box} />
       </div>
       <div className="flex min-w-0 grow flex-col">
@@ -54,7 +54,7 @@ function BoxCard({ box }: { box: Box }) {
         <Allergens items={boxItems(box)} className="mt-1" />
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 sm:mt-auto sm:pt-4">
           <PriceTag cents={box.price} size="both" />
-          {problem(boxKey(box.id), null) === 'soldOut' ? <span className="type-label-small">{item('soldOut')}</span> : <Buy product={boxKey(box.id)} name={name} kind="dark" short />}
+          {problem(boxKey(box.id), null) === 'soldOut' ? <span className="type-label-small">{item('soldOut')}</span> : <Buy product={boxKey(box.id)} name={name} kind="dark" compact className="max-[360px]:w-full" />}
         </div>
       </div>
     </li>

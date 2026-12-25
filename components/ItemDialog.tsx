@@ -34,6 +34,7 @@ function Details({ item }: { item: Item }) {
   const { open, chosen } = useMarkets();
   const days = open.filter((market) => soldOn(item, market.id));
   const [picked, setPicked] = useState(() => (days.find((market) => market.id === chosen?.id) ?? days[0])?.id);
+  const day = days.find((market) => market.id === picked)?.id; // none when the picked day has closed since
   const [qty, setQty] = useState(1);
   const { name, second, secondLang } = itemNames(item, locale);
   const [amount, unit] = item.portion;
@@ -77,7 +78,7 @@ function Details({ item }: { item: Item }) {
                 {days.length === 0 && t('noDays')}
                 {days.map((market) => (
                   <label key={market.id} className="rounded-full border-[1.5px] border-line px-4.5 py-2.5 type-label-small has-checked:border-leaf-900 has-checked:bg-leaf-900 has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-(--ring)">
-                    <input type="radio" name="item-day" value={market.id} checked={market.id === picked} onChange={() => setPicked(market.id)} className="sr-only" />
+                    <input type="radio" name="item-day" value={market.id} checked={market.id === day} onChange={() => setPicked(market.id)} className="sr-only" />
                     {fullDay(market.id, locale)}
                   </label>
                 ))}
@@ -88,11 +89,11 @@ function Details({ item }: { item: Item }) {
               <Stepper name={name} qty={qty} min={1} onChange={setQty} className="max-lg:ml-auto" />
               <button
                 type="button"
-                disabled={!picked && item.days !== 'always'}
+                disabled={!day && item.days !== 'always'}
                 onClick={() => {
-                  if (picked) chooseDay(picked);
+                  if (day) chooseDay(day);
                   closeItem();
-                  addToBasket(itemKey(item.id), qty, picked !== chosen?.id ? picked : undefined);
+                  addToBasket(itemKey(item.id), qty, day !== chosen?.id ? day : undefined);
                 }}
                 className={`${button('berry', 'large')} grow max-lg:w-full`}
               >

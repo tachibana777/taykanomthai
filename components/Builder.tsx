@@ -113,23 +113,27 @@ export function Builder() {
               <p role="status" className="type-label-small text-yolk-400">{t('progress', { filled: chosen.length, size })}</p>
             </div>
             <PriceTag cents={CUSTOM_PRICE[size]} size="large" />
-            <div className="flex grow flex-wrap justify-end gap-2.5 lg:grow-0">
-              <button type="button" aria-disabled={full} onClick={() => !full && setSpaces(fillBox(spaces, CHOICES))} className={`${button('light', 'large')} grow lg:border-[1.5px] lg:border-ink`}>
-                {t('fill')}
-              </button>
-              <button
-                type="button"
-                aria-disabled={!full}
-                onClick={() => {
-                  if (!full) return;
-                  addToBasket(customKey(chosen));
-                  setSpaces(empty(size));
-                }}
-                className={`${button('berry', 'large')} grow`}
-              >
-                {item('add')}
-              </button>
-            </div>
+            {CHOICES.length === 0 ? (
+              <span className="type-label">{item('soldOut')}</span>
+            ) : (
+              <div className="flex grow flex-wrap justify-end gap-2.5 lg:grow-0">
+                <button type="button" aria-disabled={full} onClick={() => !full && setSpaces(fillBox(spaces, CHOICES))} className={`${button('light', 'large')} grow lg:border-[1.5px] lg:border-ink`}>
+                  {t('fill')}
+                </button>
+                <button
+                  type="button"
+                  aria-disabled={!full}
+                  onClick={() => {
+                    if (!full) return;
+                    addToBasket(customKey(chosen));
+                    setSpaces(empty(size));
+                  }}
+                  className={`${button('berry', 'large')} grow`}
+                >
+                  {item('add')}
+                </button>
+              </div>
+            )}
           </div>
           <p className="order-4 min-h-6.5 lg:-mt-2">{chosen.length > 0 && <Allergens items={chosen.map((id) => findItem(id)!)} className="rounded-full bg-paper px-3 py-1 lg:px-0" />}</p>
         </div>
