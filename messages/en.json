@@ -89,6 +89,7 @@
   },
   "Item": {
     "add": "Add",
+    "addShort": "Add",
     "addName": "Add {name} to the basket",
     "more": "One more {name}",
     "less": "One less {name}",

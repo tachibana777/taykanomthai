@@ -1,6 +1,6 @@
 // The basket's rules, without any screen code. A line is a short key and a quantity, so prices always come from the data files.
 import { BUILD, CUSTOM_PRICE, SIZES, findBox, type Box, type BoxSize } from '../data/boxes.ts';
-import { findItem, type Item } from '../data/menu.ts';
+import { findItem, type Allergen, type Item } from '../data/menu.ts';
 
 export type Line = { key: string; qty: number };
 export type Product =
@@ -48,6 +48,12 @@ export const count = (lines: Line[]) => lines.reduce((sum, line) => sum + line.q
 export const total = (lines: Line[]) => lines.reduce((sum, line) => sum + line.qty * (product(line.key)?.price ?? 0), 0);
 
 export const soldOn = (item: Item, marketId: string) => item.days === 'always' || item.days.includes(marketId);
+
+/** Everything a group of items contains, or null when one of them is not confirmed yet. */
+export function allergensOf(items: Item[]): Allergen[] | null {
+  if (items.some((item) => item.allergens === null)) return null;
+  return [...new Set(items.flatMap((item) => item.allergens ?? []))].sort();
+}
 
 /** Why a line cannot be picked up on that market day, or null when it can. */
 export function problem(key: string, marketId: string | null): 'soldOut' | 'otherDay' | null {

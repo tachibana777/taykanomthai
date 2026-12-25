@@ -89,6 +89,7 @@
   },
   "Item": {
     "add": "Aggiungi",
+    "addShort": "Aggiungi",
     "addName": "Aggiungi {name} al carrello",
     "more": "Uno in più: {name}",
     "less": "Uno in meno: {name}",

@@ -89,6 +89,7 @@
   },
   "Item": {
     "add": "ใส่ตะกร้า",
+    "addShort": "เพิ่ม",
     "addName": "ใส่{name}ในตะกร้า",
     "more": "เพิ่ม{name}อีก 1",
     "less": "ลด{name}ลง 1",

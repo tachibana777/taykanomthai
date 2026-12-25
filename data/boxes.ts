@@ -1,5 +1,6 @@
 // The ready-made boxes and the "build your own" box. EXAMPLES until the shop confirms them.
 import type { Words } from '../lib/locale.ts';
+import { findItem, type Item } from './menu.ts';
 
 export const SIZES = [6, 9, 12] as const;
 export type BoxSize = (typeof SIZES)[number];
@@ -40,3 +41,5 @@ export const BOXES: Box[] = [
 ];
 
 export const findBox = (id: string) => BOXES.find((box) => box.id === id);
+/** The items in a box; 'chan-one' is a photo of kanom chan, not another item */
+export const boxItems = (box: Box): Item[] => box.pieces.map((id) => findItem(id === 'chan-one' ? 'chan' : id)!);
