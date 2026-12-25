@@ -65,7 +65,8 @@ function Languages() {
               locale={language}
               hrefLang={language}
               scroll={false}
-              aria-label={LANGUAGES[language]}
+              lang={language}
+              aria-label={`${language.toUpperCase()} ${LANGUAGES[language]}`}
               aria-current={language === locale || undefined}
               className="block rounded-full px-2 py-1.5 text-ink-soft uppercase aria-current:bg-leaf-900 aria-current:text-paper sm:px-2.5 sm:aria-current:px-3"
             >

@@ -19,9 +19,9 @@ import { Questions } from '@/components/Questions';
 import { MARKETS } from '@/data/markets';
 import { routing } from '@/i18n/routing';
 import { todayInItaly } from '@/lib/dates';
-import { bookable, upcoming } from '@/lib/markets';
+import { upcoming } from '@/lib/markets';
 
-// Made again every hour, so a market day disappears once its last day to order has passed.
+// Made again when someone visits, at most once an hour, so a market day disappears once its last day to order has passed.
 export const revalidate = 3600;
 
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -29,13 +29,12 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = useTranslations('Nav');
-  const markets = upcoming(MARKETS, todayInItaly());
   return (
-    <MarketDays markets={markets}>
+    <MarketDays markets={upcoming(MARKETS, todayInItaly())}>
       <a href="#content" className="sr-only z-40 rounded-full bg-ink px-5 py-3 type-label text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         {t('skip')}
       </a>
-      <Notice next={bookable(markets)[0]} />
+      <Notice />
       <Header />
       <main id="content" tabIndex={-1} className="outline-none">
         <Hero />

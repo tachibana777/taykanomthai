@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { BOXES, BUILD, CUSTOM_PRICE } from '../data/boxes.ts';
+import { BOXES, BUILD, CUSTOM_PRICE, boxItems } from '../data/boxes.ts';
 import { MARKETS } from '../data/markets.ts';
 import { MENU, findItem } from '../data/menu.ts';
+import { allergensOf } from '../lib/basket.ts';
 import { LOCALES } from '../lib/locale.ts';
 
 const words = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(new URL(`../messages/${l}.json`, import.meta.url), 'utf8'))]));
@@ -38,9 +39,9 @@ test('boxes are full and hold only things that are always sold', () => {
     assert.equal(box.price, CUSTOM_PRICE[box.size], box.id);
     for (const id of box.pieces) assert.equal(findItem(id === 'chan-one' ? 'chan' : id)?.days, 'always', `${box.id} ${id}`);
   }
-  for (const id of BUILD) assert.ok(findItem(id)?.days === 'always' && findItem(id)?.short && !findItem(id)?.soldOut, id);
+  for (const id of BUILD) assert.ok(findItem(id)?.days === 'always' && findItem(id)?.short, id);
   const eggFree = BOXES.find((b) => b.id === 'egg-free')!;
-  for (const id of eggFree.pieces) assert.ok(!findItem(id === 'chan-one' ? 'chan' : id)!.allergens?.includes('egg'), id);
+  assert.equal(allergensOf(boxItems(eggFree))?.includes('egg'), false, 'every piece is confirmed and without egg');
 });
 
 test('the three languages have the same messages and the same blanks to fill', () => {

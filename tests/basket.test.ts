@@ -71,6 +71,18 @@ test('a box contains the allergens of everything in it, and is unconfirmed when 
   assert.equal(allergensOf(items('pia', 'sai-krok')), null);
 });
 
+test('a box with a sold-out piece is sold out too', () => {
+  const pia = findItem('pia')!;
+  const own = customKey(['pia', 'chan', 'chan', 'chan', 'chan', 'chan']);
+  assert.equal(problem(boxKey('taster'), '2027-01-16'), null);
+  assert.equal(problem(own, '2027-01-16'), null);
+  pia.soldOut = true;
+  assert.equal(problem(boxKey('taster'), '2027-01-16'), 'soldOut');
+  assert.equal(problem(own, null), 'soldOut');
+  assert.equal(problem(boxKey('egg-free'), '2027-01-16'), null);
+  delete pia.soldOut;
+});
+
 test('prices are written the way each language reads them', () => {
   assert.equal(price(1700, 'it'), `€${NBSP}17,00`);
   assert.equal(price(250, 'th'), `€${NBSP}2,50`);

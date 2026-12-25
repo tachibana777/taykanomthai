@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { BOXES, boxItems, type Box } from '@/data/boxes';
-import { boxKey } from '@/lib/basket';
+import { boxKey, problem } from '@/lib/basket';
 import { boxNames } from '@/lib/names';
 import { Buy } from './Buy';
 import { Icon } from './Icon';
@@ -33,6 +33,7 @@ export function Boxes() {
 
 function BoxCard({ box }: { box: Box }) {
   const t = useTranslations('Boxes');
+  const item = useTranslations('Item');
   const locale = useLocale();
   const { name, second, secondLang } = boxNames(box, locale);
   const pieces = t('pieces', { count: box.size });
@@ -53,7 +54,7 @@ function BoxCard({ box }: { box: Box }) {
         <Allergens items={boxItems(box)} className="mt-1" />
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 sm:mt-auto sm:pt-4">
           <PriceTag cents={box.price} size="both" />
-          <Buy product={boxKey(box.id)} name={name} kind="dark" short />
+          {problem(boxKey(box.id), null) === 'soldOut' ? <span className="type-label-small">{item('soldOut')}</span> : <Buy product={boxKey(box.id)} name={name} kind="dark" short />}
         </div>
       </div>
     </li>

@@ -1,16 +1,17 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { MENU, type Category, type Item } from '@/data/menu';
-import { itemKey, quantity } from '@/lib/basket';
+import { itemKey } from '@/lib/basket';
 import { accentLang } from '@/lib/locale';
 import { itemNames } from '@/lib/names';
 import { NO_FILTER, matches } from '@/lib/search';
 import { Buy } from './Buy';
 import { Icon } from './Icon';
 import { Photo } from './Photo';
-import { openItem, useShop } from './store';
+import { openItem } from './store';
 import { Allergens, Heading, PriceTag, button } from './ui';
 
 const CATEGORIES: (Category | 'all')[] = ['all', 'sweet', 'snack', 'rice'];
@@ -21,11 +22,14 @@ export function Menu() {
   const t = useTranslations('Menu');
   const locale = useLocale();
   const [filter, setFilter] = useState(NO_FILTER);
+  const section = useRef<HTMLElement>(null);
   // A phone starts with ten items and a "See all" button; a computer always shows everything.
   const [all, setAll] = useState(false);
   const filtering = filter.query.trim() !== '' || filter.category !== 'all' || filter.eggFree;
   const found = MENU.filter((item) => matches(item, filter)).length;
   const short = !all && !filtering;
+  /** "Clear" and "See all" disappear when they are pressed, so something else takes the keyboard focus. */
+  const focus = (selector: string) => section.current?.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
 
   const group = (title: 'always' | 'some', items: Item[]) => {
     const shown = items.filter((item) => matches(item, filter));
@@ -51,7 +55,7 @@ export function Menu() {
   };
 
   return (
-    <section id="menu" aria-labelledby="menu-title" className="py-11 lg:py-24">
+    <section ref={section} id="menu" aria-labelledby="menu-title" className="py-11 lg:py-24">
       <div className="wrap">
         <Heading id="menu-title" accent={t('accent')} title={t('title')}>
           <label className="flex h-13 w-full items-center gap-3 rounded-full border-[1.5px] border-ink px-4.5 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-(--ring) sm:w-[400px] lg:h-13.5 lg:px-5">
@@ -97,7 +101,14 @@ export function Menu() {
           {filtering && (
             <>
               {found > 0 ? t('found', { count: found }) : t('nothing')}
-              <button type="button" onClick={() => setFilter(NO_FILTER)} className="rounded type-label underline underline-offset-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setFilter(NO_FILTER);
+                  focus('[aria-pressed]');
+                }}
+                className="rounded type-label underline underline-offset-4"
+              >
                 {t('clear')}
               </button>
             </>
@@ -108,7 +119,15 @@ export function Menu() {
         {group('some', SOME)}
 
         {short && (
-          <button type="button" onClick={() => setAll(true)} className={`${button('line', 'large')} mt-7 w-full sm:hidden`}>
+          <button
+            type="button"
+            onClick={() => {
+              const hidden = MENU.find((item) => !item.first)!;
+              flushSync(() => setAll(true));
+              focus(`[data-item="${hidden.id}"]`);
+            }}
+            className={`${button('line', 'large')} mt-7 w-full sm:hidden`}
+          >
             {t('seeAll', { count: MENU.length })}
           </button>
         )}
@@ -120,10 +139,23 @@ export function Menu() {
 function Card({ item, className }: { item: Item; className: string }) {
   const t = useTranslations('Item');
   const locale = useLocale();
-  const { lines } = useShop();
   const { name, second, secondLang } = itemNames(item, locale);
   const [amount, unit] = item.portion;
-  const buyNow = !item.soldOut && (item.days === 'always' || quantity(lines, itemKey(item.id)) > 0);
+  const look = (word: 'notify' | 'seeDays') => (
+    <button
+      type="button"
+      data-add
+      onClick={(event) => {
+        // "See days" can turn into − 1 + while the window is open, so the name of the item is what gets the keyboard focus back.
+        event.currentTarget.closest('li')?.querySelector<HTMLElement>('[data-item]')?.focus({ preventScroll: true });
+        openItem(item.id);
+      }}
+      aria-label={`${t(word)}: ${name}`}
+      className={`${button('quiet')} relative z-10 w-full`}
+    >
+      {t(word)}
+    </button>
+  );
   return (
     <li className={`group relative row-span-4 grid grid-rows-subgrid gap-y-2.5 sm:gap-y-3 ${className}`}>
       <div className="relative aspect-[169/150] overflow-hidden rounded-[20px] bg-leaf-100 sm:aspect-[250/206]">
@@ -137,7 +169,7 @@ function Card({ item, className }: { item: Item; className: string }) {
         </p>
         <h4 className="type-name">
           {/* The whole card opens the item; the button below stays on top of it */}
-          <button type="button" onClick={() => openItem(item.id)} className="text-left after:absolute after:inset-0 after:rounded-[20px] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+          <button type="button" data-item={item.id} onClick={() => openItem(item.id)} className="text-left after:absolute after:inset-0 after:rounded-[20px] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
             {name}
           </button>
         </h4>
@@ -147,12 +179,12 @@ function Card({ item, className }: { item: Item; className: string }) {
         <span className="shrink-0 type-tiny text-ink-soft">{t(unit, { count: amount })}</span>
         <Allergens items={[item]} className="text-right" />
       </div>
-      {buyNow ? (
-        <Buy product={itemKey(item.id)} name={name} kind="quiet" className="relative z-10 w-full" />
+      {item.soldOut ? (
+        look('notify')
       ) : (
-        <button type="button" onClick={() => openItem(item.id)} aria-label={`${t(item.soldOut ? 'notify' : 'seeDays')}: ${name}`} className={`${button('quiet')} relative z-10 w-full`}>
-          {t(item.soldOut ? 'notify' : 'seeDays')}
-        </button>
+        <Buy product={itemKey(item.id)} name={name} kind="quiet" className="relative z-10 w-full">
+          {item.days === 'always' ? undefined : look('seeDays')}
+        </Buy>
       )}
     </li>
   );

@@ -2,7 +2,8 @@
 // EXAMPLES until the shop confirms them: descriptions, portions, allergens, prices, market days, sold out.
 import type { Words } from '../lib/locale.ts';
 
-export type Allergen = 'egg' | 'fish' | 'gluten' | 'milk' | 'sesame' | 'soy';
+/** The 14 allergens that food sold in the EU has to declare (Regulation 1169/2011, Annex II) */
+export type Allergen = 'celery' | 'crustaceans' | 'egg' | 'fish' | 'gluten' | 'lupin' | 'milk' | 'molluscs' | 'mustard' | 'nuts' | 'peanuts' | 'sesame' | 'soy' | 'sulphites';
 export type Unit = 'piece' | 'portion' | 'slice' | 'roll' | 'log' | 'plate';
 export type Category = 'sweet' | 'snack' | 'rice';
 
@@ -17,7 +18,7 @@ export type Item = {
   text: Words;
   category: Category;
   portion: [number, Unit];
-  /** null = the shop has not confirmed them yet; [] = none of the listed allergens */
+  /** null = the shop has not confirmed them yet; [] = the shop has confirmed that it contains none of the 14 */
   allergens: Allergen[] | null;
   /** Euro cents */
   price: number;

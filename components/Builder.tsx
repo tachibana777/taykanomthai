@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { BUILD, CUSTOM_PRICE, SIZES, type BoxSize } from '@/data/boxes';
 import { findItem } from '@/data/menu';
 import { customKey } from '@/lib/basket';
@@ -12,6 +12,7 @@ import { Photo } from './Photo';
 import { addToBasket } from './store';
 import { Allergens, Heading, PriceTag, button } from './ui';
 
+const CHOICES = BUILD.filter((id) => !findItem(id)!.soldOut);
 const empty = (size: number): (string | null)[] => Array(size).fill(null);
 
 /** On a phone the parts stand in one column: size, box, choices, buy. On a computer the box is a white card on the right. */
@@ -22,6 +23,7 @@ export function Builder() {
   const locale = useLocale();
   const [size, setSize] = useState<BoxSize>(9);
   const [spaces, setSpaces] = useState(() => empty(9));
+  const box = useRef<HTMLOListElement>(null);
   const chosen = spaces.filter((id) => id !== null);
   const full = chosen.length === size;
   const nameOf = (id: string) => shortName(findItem(id)!, locale);
@@ -50,12 +52,12 @@ export function Builder() {
           </fieldset>
 
           <ul aria-label={t('choices')} className="order-2 -mx-(--side) no-scrollbar flex gap-3 overflow-x-auto px-(--side) pt-2 pb-1 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-x-3.75 lg:gap-y-4.5 lg:overflow-visible lg:px-0">
-            {BUILD.map((id) => (
+            {CHOICES.map((id) => (
               <li key={id} className="w-27 shrink-0 lg:w-auto">
-                <button type="button" disabled={full} onClick={() => put(spaces.indexOf(null), id)} aria-label={t('addPiece', { name: nameOf(id) })} className="group block w-full disabled:opacity-50">
+                <button type="button" aria-disabled={full} onClick={() => !full && put(spaces.indexOf(null), id)} aria-label={t('addPiece', { name: nameOf(id) })} className="group block w-full aria-disabled:opacity-50">
                   <span className="relative block aspect-[108/96] rounded-[18px] bg-paper">
                     <Photo id={id} sizes="110px" className="rounded-[18px]" />
-                    <span className="absolute -top-1.5 right-0 grid size-7.5 place-items-center rounded-full bg-yolk-400 text-ink transition-transform group-enabled:group-hover:scale-115">
+                    <span className={`absolute -top-1.5 right-0 grid size-7.5 place-items-center rounded-full bg-yolk-400 text-ink transition-transform ${full ? '' : 'group-hover:scale-115'}`}>
                       <Icon name="plus" size={18} />
                     </span>
                   </span>
@@ -69,14 +71,22 @@ export function Builder() {
         <div className="contents lg:flex lg:flex-col lg:gap-5.5 lg:rounded-4xl lg:bg-paper lg:p-7 lg:text-ink lg:[--ring:var(--color-purple-700)]">
           <div className="hidden items-center justify-between lg:flex">
             <h3 className="type-card">{t('yourBox')}</h3>
-            <p className="type-label text-purple-700">{t('progress', { filled: chosen.length, size })}</p>
+            <p role="status" className="type-label text-purple-700">{t('progress', { filled: chosen.length, size })}</p>
           </div>
 
-          <ol aria-label={t('yourBox')} className={`grid h-74 gap-1.5 rounded-[22px] bg-leaf-700 p-2.5 [--ring:var(--color-yolk-400)] lg:h-106 lg:gap-2 lg:rounded-[26px] lg:p-3 ${size === 12 ? 'grid-cols-4' : 'grid-cols-3'} ${size === 6 ? 'grid-rows-2' : 'grid-rows-3'}`}>
+          <ol ref={box} tabIndex={-1} aria-label={t('yourBox')} className={`grid h-74 gap-1.5 rounded-[22px] bg-leaf-700 p-2.5 [--ring:var(--color-yolk-400)] lg:h-106 lg:gap-2 lg:rounded-[26px] lg:p-3 ${size === 12 ? 'grid-cols-4' : 'grid-cols-3'} ${size === 6 ? 'grid-rows-2' : 'grid-rows-3'}`}>
             {spaces.map((id, i) => (
               <li key={i} className="min-h-0">
                 {id ? (
-                  <button type="button" onClick={() => put(i, null)} aria-label={t('removePiece', { name: nameOf(id), space: i + 1 })} className="group relative block size-full overflow-hidden rounded-[14px] bg-leaf-100">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      put(i, null);
+                      box.current?.focus({ preventScroll: true }); // the button is gone, so the box takes the keyboard focus
+                    }}
+                    aria-label={t('removePiece', { name: nameOf(id), space: i + 1 })}
+                    className="group relative block size-full overflow-hidden rounded-[14px] bg-leaf-100"
+                  >
                     <Photo id={id} sizes="(min-width: 64rem) 200px, 120px" />
                     <span className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-paper text-ink opacity-85 group-hover:opacity-100">
                       <Icon name="x" size={14} />
@@ -100,17 +110,18 @@ export function Builder() {
 
           <div className="order-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-4">
             <div className="lg:hidden">
-              <p className="type-label-small text-yolk-400">{t('progress', { filled: chosen.length, size })}</p>
+              <p role="status" className="type-label-small text-yolk-400">{t('progress', { filled: chosen.length, size })}</p>
             </div>
             <PriceTag cents={CUSTOM_PRICE[size]} size="large" />
             <div className="flex grow flex-wrap justify-end gap-2.5 lg:grow-0">
-              <button type="button" disabled={full} onClick={() => setSpaces(fillBox(spaces, BUILD))} className={`${button('light', 'large')} grow lg:border-[1.5px] lg:border-ink`}>
+              <button type="button" aria-disabled={full} onClick={() => !full && setSpaces(fillBox(spaces, CHOICES))} className={`${button('light', 'large')} grow lg:border-[1.5px] lg:border-ink`}>
                 {t('fill')}
               </button>
               <button
                 type="button"
-                disabled={!full}
+                aria-disabled={!full}
                 onClick={() => {
+                  if (!full) return;
                   addToBasket(customKey(chosen));
                   setSpaces(empty(size));
                 }}

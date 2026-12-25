@@ -46,5 +46,9 @@ export function badge(iso: string, locale: Locale) {
   return { weekday: DAYS[locale].short[weekday].toUpperCase(), day: String(day) };
 }
 
-/** Today's date at the market, whatever clock the server runs on. */
-export const todayInItaly = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+const ITALY = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' });
+/** Today's date at the market as 2027-01-16, whatever clock the server or the phone runs on. */
+export function todayInItaly(now = new Date()) {
+  const part = Object.fromEntries(ITALY.formatToParts(now).map(({ type, value }) => [type, value]));
+  return `${part.year}-${part.month}-${part.day}`;
+}

@@ -43,3 +43,7 @@ npm run build
 - `mo-kaeng.jpg` ขนมหม้อแกง: [Mo Geng](https://commons.wikimedia.org/wiki/File:Mo_Geng.JPG) โดย Mattes (public domain)
 
 รูปข้าวกะเพราไข่ดาว (`krapow.jpg`) ไม่อยู่ใน repo เพราะยังไม่รู้ว่าเป็นรูปของร้านหรือไม่ หน้าเว็บจะแสดงกรอบเปล่าแทน
+
+## ฟอนต์
+
+Playpen Sans Thai (หัวข้อ) และ IBM Plex Sans Thai Looped (เนื้อหา) อยู่ใน `fonts/` ใช้ตามสัญญาอนุญาต [SIL Open Font License 1.1](fonts/OFL.txt)

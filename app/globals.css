@@ -117,8 +117,8 @@
 
 @layer base {
   :root {
-    --display: var(--font-playpen), ui-rounded, sans-serif;
-    --text: var(--font-plex), ui-sans-serif, sans-serif;
+    --display: var(--font-playpen-thai), var(--font-playpen), ui-rounded, sans-serif;
+    --text: var(--font-plex-thai), var(--font-plex), ui-sans-serif, sans-serif;
     --side: 1.25rem;
     --ring: var(--color-purple-700);
     @variant sm {
@@ -156,7 +156,7 @@
   p {
     text-wrap: pretty;
   }
-  button:not(:disabled),
+  button:not(:disabled, [aria-disabled='true']),
   summary,
   label:has(input:not(:disabled)) {
     cursor: pointer;

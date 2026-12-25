@@ -85,14 +85,14 @@ function Details({ item }: { item: Item }) {
             </fieldset>
             <div className="sticky bottom-0 -mx-(--side) flex flex-wrap items-center gap-3 border-t border-line bg-paper px-(--side) py-4 lg:static lg:mx-0 lg:gap-3.5 lg:border-0 lg:p-0">
               <PriceTag cents={item.price * qty} size="large" />
-              <Stepper name={name} qty={qty} min={1} onChange={(next) => setQty(Math.min(next, 99))} className="max-lg:ml-auto" />
+              <Stepper name={name} qty={qty} min={1} onChange={setQty} className="max-lg:ml-auto" />
               <button
                 type="button"
-                disabled={!picked}
+                disabled={!picked && item.days !== 'always'}
                 onClick={() => {
                   if (picked) chooseDay(picked);
                   closeItem();
-                  addToBasket(itemKey(item.id), qty);
+                  addToBasket(itemKey(item.id), qty, picked !== chosen?.id ? picked : undefined);
                 }}
                 className={`${button('berry', 'large')} grow max-lg:w-full`}
               >

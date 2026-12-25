@@ -15,9 +15,9 @@ const KINDS = {
 };
 const SIZES = { small: 'px-4 py-3 type-label-small', large: 'px-6.5 py-3.5 type-label' };
 
-/** The look of a button, for a <button> or a link. */
+/** The look of a button, for a <button> or a link. A button that switches off while it is in use gets aria-disabled: with disabled the keyboard would lose its place. */
 export const button = (kind: keyof typeof KINDS, size: keyof typeof SIZES = 'small') =>
-  `inline-flex items-center justify-center gap-2 rounded-full text-center whitespace-nowrap transition-[filter,background-color] hover:brightness-90 disabled:opacity-45 disabled:hover:brightness-100 ${KINDS[kind]} ${SIZES[size]}`;
+  `inline-flex items-center justify-center gap-2 rounded-full text-center whitespace-nowrap transition-[filter,background-color] hover:brightness-90 disabled:opacity-45 disabled:hover:brightness-100 aria-disabled:opacity-45 aria-disabled:hover:brightness-100 ${KINDS[kind]} ${SIZES[size]}`;
 
 const TAGS = {
   small: 'gap-[7px] py-[3px] pr-3 pl-[9px] type-price-small',

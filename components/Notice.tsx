@@ -1,13 +1,16 @@
+'use client';
+
 import { useLocale, useTranslations } from 'next-intl';
-import type { Market } from '@/data/markets';
 import { SHOP } from '@/data/shop';
 import { deadline, fullDay } from '@/lib/dates';
+import { useMarkets } from './MarketDays';
 
 /** The lines above the header: "this is a draft" until the shop confirms its details, and the next market. */
-export function Notice({ next }: { next: Market | undefined }) {
+export function Notice() {
   const t = useTranslations('Notice');
   const draft = useTranslations('Draft');
   const locale = useLocale();
+  const next = useMarkets().open[0];
   const line = (size: 'long' | 'short') => (next ? t('text', { deadline: deadline(next.orderBy, next.id, locale, size), day: fullDay(next.id, locale, size) }) : t('none'));
   return (
     <>

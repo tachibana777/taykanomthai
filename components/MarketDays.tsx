@@ -1,26 +1,38 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { createContext, useContext, useId, type ReactNode } from 'react';
+import { createContext, useContext, useId, useSyncExternalStore, type ReactNode } from 'react';
 import type { Market } from '@/data/markets';
-import { badge, deadline } from '@/lib/dates';
-import { bookable } from '@/lib/markets';
+import { badge, deadline, todayInItaly } from '@/lib/dates';
+import { bookable, upcoming } from '@/lib/markets';
 import { Icon } from './Icon';
 import { chooseDay, useShop } from './store';
 
 const MarketsContext = createContext<Market[]>([]);
 
-/** Gives the coming market days to every part of the page. The server works them out, so all visitors see the same days. */
-export function MarketDays({ markets, children }: { markets: Market[]; children: ReactNode }) {
-  return <MarketsContext value={markets}>{children}</MarketsContext>;
+function onReturn(look: () => void) {
+  document.addEventListener('visibilitychange', look);
+  return () => document.removeEventListener('visibilitychange', look);
 }
 
-/** All coming days, those that still take orders, and the one chosen for pickup (the first one until the customer chooses). */
+/**
+ * Gives the coming market days to every part of the page. The page can be older than today: the server sends the last one it made,
+ * and a tab can stay open for days. So the days that have closed since then are taken out here, also when a visitor comes back to the tab.
+ */
+export function MarketDays({ markets, children }: { markets: Market[]; children: ReactNode }) {
+  const today = useSyncExternalStore<string | null>(onReturn, () => todayInItaly(), () => null);
+  return <MarketsContext value={today === null ? markets : upcoming(markets, today)}>{children}</MarketsContext>;
+}
+
+/**
+ * All coming days, those that still take orders, and the one for pickup: the first one until the customer chooses.
+ * When the chosen day has closed there is none, so that the customer chooses again instead of being moved to another day.
+ */
 export function useMarkets() {
   const markets = useContext(MarketsContext);
   const { day } = useShop();
   const open = bookable(markets);
-  return { markets, open, chosen: open.find((market) => market.id === day) ?? open[0] ?? null };
+  return { markets, open, chosen: (day === null ? open[0] : open.find((market) => market.id === day)) ?? null };
 }
 
 /** The list of market days, one of them chosen. */

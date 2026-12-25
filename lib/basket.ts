@@ -1,5 +1,5 @@
 // The basket's rules, without any screen code. A line is a short key and a quantity, so prices always come from the data files.
-import { BUILD, CUSTOM_PRICE, SIZES, findBox, type Box, type BoxSize } from '../data/boxes.ts';
+import { BUILD, CUSTOM_PRICE, SIZES, boxItems, findBox, type Box, type BoxSize } from '../data/boxes.ts';
 import { findItem, type Allergen, type Item } from '../data/menu.ts';
 
 export type Line = { key: string; qty: number };
@@ -55,12 +55,13 @@ export function allergensOf(items: Item[]): Allergen[] | null {
   return [...new Set(items.flatMap((item) => item.allergens ?? []))].sort();
 }
 
-/** Why a line cannot be picked up on that market day, or null when it can. */
+/** Why a line cannot be picked up on that market day, or null when it can. A box is sold out when one of its pieces is. */
 export function problem(key: string, marketId: string | null): 'soldOut' | 'otherDay' | null {
   const found = product(key);
-  if (found?.kind !== 'item') return null;
-  if (found.item.soldOut) return 'soldOut';
-  return marketId && !soldOn(found.item, marketId) ? 'otherDay' : null;
+  if (!found) return null;
+  const items = found.kind === 'item' ? [found.item] : found.kind === 'box' ? boxItems(found.box) : found.pieces;
+  if (items.some((item) => item.soldOut)) return 'soldOut';
+  return marketId && items.some((item) => !soldOn(item, marketId)) ? 'otherDay' : null;
 }
 
 /** Reads a saved basket. Anything unknown (an item no longer sold, a damaged file) is dropped. */

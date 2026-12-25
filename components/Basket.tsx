@@ -1,10 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { SHOP } from '@/data/shop';
-import { photo } from '@/data/menu';
 import { count, problem, product, total, type Product } from '@/lib/basket';
 import { fullDay } from '@/lib/dates';
 import { itemNames, shortName } from '@/lib/names';
@@ -13,6 +11,7 @@ import { Stepper } from './Buy';
 import { CloseButton, Dialog } from './Dialog';
 import { Icon } from './Icon';
 import { MarketChoice, useMarkets } from './MarketDays';
+import { Photo } from './Photo';
 import { changeQuantity, closeBasket, hideAdded, openBasket, useShop } from './store';
 import { PriceTag, button } from './ui';
 
@@ -48,11 +47,12 @@ function Drawer() {
   const words = useWords();
   const { open, lines } = useShop();
   const { chosen } = useMarkets();
+  const title = useRef<HTMLHeadingElement>(null);
   return (
     <Dialog open={open === 'basket'} onClose={closeBasket} labelledBy="basket-title" className="mr-0 ml-auto h-dvh max-h-none w-full max-w-none sm:max-w-[680px]">
       <div className="flex h-full flex-col gap-6.5 overflow-y-auto px-(--side) pt-3.5 pb-7 sm:gap-7 sm:px-10 sm:pt-8.5 sm:pb-10">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="basket-title" className="type-section sm:type-title">
+          <h2 id="basket-title" ref={title} tabIndex={-1} className="type-section sm:type-title">
             {t('title')}
           </h2>
           <CloseButton label={item('close')} onClick={closeBasket} />
@@ -77,13 +77,23 @@ function Drawer() {
                 return (
                   <li key={key} className="border-b-[1.5px] border-line py-3 first:pt-0">
                     <div className="flex items-center gap-3.5">
-                      <Image src={photo(picture)} alt="" width={72} height={72} className="size-18 shrink-0 rounded-2xl bg-leaf-100 object-cover" />
+                      <span className="relative size-18 shrink-0 overflow-hidden rounded-2xl bg-leaf-100">
+                        <Photo id={picture} sizes="72px" />
+                      </span>
                       <div className="min-w-0 grow">
                         <h3 className="type-name">{name}</h3>
-                        <p className="type-small text-ink-soft">{qty > 1 ? t('each', { price: price(thing.price, locale) }) : detail}</p>
+                        {(qty === 1 || thing.kind === 'custom') && <p className="type-small text-ink-soft">{detail}</p>}
+                        {qty > 1 && <p className="type-small text-ink-soft">{t('each', { price: price(thing.price, locale) })}</p>}
                         <p className="type-label">{price(thing.price * qty, locale)}</p>
                       </div>
-                      <Stepper name={name} qty={qty} onChange={(next) => changeQuantity(key, next)} />
+                      <Stepper
+                        name={name}
+                        qty={qty}
+                        onChange={(next) => {
+                          changeQuantity(key, next);
+                          if (next === 0) title.current?.focus(); // the line is gone, so the title takes the keyboard focus
+                        }}
+                      />
                     </div>
                     {wrong && (
                       <p className="mt-2.5 rounded-xl bg-raspberry-100 px-3.5 py-2.5 type-label-small">
@@ -160,12 +170,15 @@ function Added() {
     <div role="status" className="pointer-events-none fixed inset-x-3 bottom-22 z-20 flex sm:right-auto sm:bottom-12 sm:left-12">
       {thing && text && (
         <p key={id} className="arrives flex items-center gap-3 rounded-full bg-paper py-2.5 pr-6 pl-3 shadow-[0_8px_32px_rgb(23_16_15/.22)]">
-          <Image src={photo(text.picture)} alt="" width={56} height={56} className="size-14 rounded-full bg-leaf-100 object-cover" />
+          <span className="relative size-14 shrink-0 overflow-hidden rounded-full bg-leaf-100">
+            <Photo id={text.picture} sizes="56px" />
+          </span>
           <span>
             <span className="block type-label-small">{t('added', { name: text.name })}</span>
             <span className="block type-small text-ink-soft">
               {added.qty > 1 ? `${added.qty} × ` : ''}
               {price(thing.price, locale)}
+              {added.day && `, ${t('newDay', { day: fullDay(added.day, locale) })}`}
             </span>
           </span>
         </p>

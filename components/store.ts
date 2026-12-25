@@ -10,8 +10,8 @@ type Shop = {
   day: string | null;
   /** What is open on top of the page */
   open: 'basket' | { item: string } | null;
-  /** The last thing added, for the message at the bottom; `id` tells two equal messages apart */
-  added: { key: string; qty: number; id: number } | null;
+  /** The last thing added, for the message at the bottom. `day` = the pickup day, when adding this changed it. `id` tells two equal messages apart. */
+  added: { key: string; qty: number; day?: string; id: number } | null;
 };
 
 const KEY = 'taykanomthai';
@@ -61,10 +61,10 @@ export const useShop = () => useSyncExternalStore(subscribe, () => shop, () => E
 
 export const chooseDay = (day: string) => update({ day });
 export const changeQuantity = (key: string, qty: number) => update({ lines: setQuantity(shop.lines, key, qty) });
-export const addToBasket = (key: string, qty = 1) => update({ lines: add(shop.lines, key, qty), added: { key, qty, id: (shop.added?.id ?? 0) + 1 } });
+export const addToBasket = (key: string, qty = 1, newDay?: string) => update({ lines: add(shop.lines, key, qty), added: { key, qty, day: newDay, id: (shop.added?.id ?? 0) + 1 } });
 export const hideAdded = (id: number) => shop.added?.id === id && update({ added: null });
 export const openItem = (item: string) => update({ open: { item } });
 export const openBasket = () => update({ open: 'basket', added: null });
 /** Each window closes only itself, so closing one while another opens does not close both. */
-export const closeItem = () => typeof shop.open === 'object' && update({ open: null });
+export const closeItem = () => shop.open !== null && shop.open !== 'basket' && update({ open: null });
 export const closeBasket = () => shop.open === 'basket' && update({ open: null });
