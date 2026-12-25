@@ -12,7 +12,7 @@ export function Stepper({ name, qty, min = 0, onChange, className = '' }: { name
   const t = useTranslations('Item');
   const round = 'grid size-9 place-items-center rounded-full transition-[filter] hover:brightness-90 aria-disabled:opacity-45 aria-disabled:hover:brightness-100';
   return (
-    <span className={`inline-flex w-29 items-center justify-between rounded-full bg-leaf-100 p-1 text-ink ${className}`}>
+    <span className={`inline-flex w-29 shrink-0 items-center justify-between rounded-full bg-leaf-100 p-1 text-ink ${className}`}>
       <button type="button" aria-disabled={qty <= min} onClick={() => qty > min && onChange(qty - 1)} aria-label={t('less', { name })} className={`${round} bg-paper`}>
         <Icon name="minus" size={18} />
       </button>

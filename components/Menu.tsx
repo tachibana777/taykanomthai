@@ -122,9 +122,8 @@ export function Menu() {
           <button
             type="button"
             onClick={() => {
-              const hidden = MENU.find((item) => !item.first)!;
               flushSync(() => setAll(true));
-              focus(`[data-item="${hidden.id}"]`);
+              focus(`[data-item="${MENU.find((item) => !item.first)?.id}"]`); // the first one that was hidden
             }}
             className={`${button('line', 'large')} mt-7 w-full sm:hidden`}
           >

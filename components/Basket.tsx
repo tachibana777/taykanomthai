@@ -25,7 +25,7 @@ function useWords() {
       return { name: itemNames(thing.item, locale).name, detail: t(`Item.${unit}`, { count: amount }), picture: thing.item.id };
     }
     if (thing.kind === 'box') return { name: t('Basket.box', { name: thing.box.name[locale] }), detail: t('Boxes.pieces', { count: thing.box.size }), picture: thing.box.pieces[0] };
-    const kinds = [...new Set(thing.pieces)].map((piece) => `${thing.pieces.filter((other) => other === piece).length} ${shortName(piece, locale)}`);
+    const kinds = [...new Set(thing.pieces)].map((piece) => `${thing.pieces.filter((other) => other === piece).length}\u00a0${shortName(piece, locale)}`);
     return { name: t('Builder.name'), detail: `${t('Boxes.pieces', { count: thing.size })}: ${kinds.join(', ')}`, picture: thing.pieces[0].id };
   };
 }
@@ -76,11 +76,12 @@ function Drawer() {
                 const wrong = problem(key, chosen?.id ?? null);
                 return (
                   <li key={key} className="border-b-[1.5px] border-line py-3 first:pt-0">
-                    <div className="flex items-center gap-3.5">
+                    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
                       <span className="relative size-18 shrink-0 overflow-hidden rounded-2xl bg-leaf-100">
                         <Photo id={picture} sizes="72px" />
                       </span>
-                      <div className="min-w-0 grow">
+                      {/* The − 1 + buttons go under the words when these do not get this much room beside them */}
+                      <div className={`min-w-0 grow ${thing.kind === 'custom' ? 'basis-50' : 'basis-25'}`}>
                         <h3 className="type-name">{name}</h3>
                         {(qty === 1 || thing.kind === 'custom') && <p className="type-small text-ink-soft">{detail}</p>}
                         {qty > 1 && <p className="type-small text-ink-soft">{t('each', { price: price(thing.price, locale) })}</p>}
@@ -93,6 +94,7 @@ function Drawer() {
                           changeQuantity(key, next);
                           if (next === 0) title.current?.focus(); // the line is gone, so the title takes the keyboard focus
                         }}
+                        className="ml-auto"
                       />
                     </div>
                     {wrong && (

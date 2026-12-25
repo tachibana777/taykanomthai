@@ -1,86 +1,89 @@
+// The rules, tested on known values: every item first gets the same price, days and allergens.
+// So the shop can change its prices, days, boxes and sold-out items without breaking these tests.
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
-import { BUILD } from '../data/boxes.ts';
-import { MARKETS } from '../data/markets.ts';
+import { beforeEach, test } from 'node:test';
+import { BOXES, BUILD, CUSTOM_PRICE, boxItems } from '../data/boxes.ts';
+import type { Market } from '../data/markets.ts';
 import { MENU, findItem } from '../data/menu.ts';
-import { add, allergensOf, boxKey, clean, count, customKey, itemKey, problem, product, setQuantity, total, type Line } from '../lib/basket.ts';
+import { add, allergensOf, boxKey, clean, count, customKey, itemKey, problem, product, setQuantity, total } from '../lib/basket.ts';
 import { badge, deadline, fullDay, todayInItaly } from '../lib/dates.ts';
 import { fillBox } from '../lib/fill.ts';
 import { bookable, upcoming } from '../lib/markets.ts';
 import { price } from '../lib/money.ts';
-import { NO_FILTER, matches } from '../lib/search.ts';
+import { NO_FILTER, matches, type Filter } from '../lib/search.ts';
 
 const NBSP = '\u00a0';
+const [a, b, c, d] = BUILD.map((id) => findItem(id)!);
+const notForBoxes = MENU.find((item) => !BUILD.includes(item.id))!;
+const box = BOXES[0];
+const ids = (items: { id: string }[]) => items.map((item) => item.id);
 
-test('the basket of the approved design adds up to 24.50', () => {
-  let lines: Line[] = [];
-  lines = add(lines, boxKey('market'));
-  lines = add(lines, itemKey('chan'), 2);
-  lines = add(lines, itemKey('med-khanun'));
+beforeEach(() => {
+  for (const item of MENU) Object.assign(item, { price: 200, days: 'always', soldOut: false, allergens: [] });
+});
+
+test('the basket adds up', () => {
+  box.price = 1700;
+  b.price = 350;
+  let lines = add([], boxKey(box.id));
+  lines = add(lines, itemKey(a.id), 2);
+  lines = add(lines, itemKey(b.id));
   assert.equal(count(lines), 4);
   assert.equal(total(lines), 2450);
 });
 
 test('quantities go up, stop at 99, and zero removes the line', () => {
-  let lines = add([], itemKey('chan'));
-  lines = add(lines, itemKey('chan'));
-  assert.deepEqual(lines, [{ key: 'item:chan', qty: 2 }]);
-  assert.equal(setQuantity(lines, itemKey('chan'), 500)[0].qty, 99);
-  assert.deepEqual(setQuantity(lines, itemKey('chan'), 0), []);
+  const key = itemKey(a.id);
+  const two = add(add([], key), key);
+  assert.deepEqual(two, [{ key, qty: 2 }]);
+  assert.equal(setQuantity(two, key, 500)[0].qty, 99);
+  assert.deepEqual(setQuantity(two, key, 0), []);
   assert.deepEqual(add([], 'item:does-not-exist'), []);
 });
 
 test('a box the customer fills', () => {
-  const nine = ['chan', 'pia', 'tom', 'man', 'chan', 'pia', 'tom', 'man', 'chan'];
-  assert.equal(customKey(nine), customKey([...nine].reverse()));
-  assert.equal(product(customKey(nine))?.price, 1700);
+  const nine = ids([a, b, c, d, a, b, c, d, a]);
+  assert.equal(customKey(nine), customKey([...nine].reverse()), 'the order does not matter');
+  assert.equal(product(customKey(nine))?.price, CUSTOM_PRICE[9]);
   assert.equal(product(customKey(nine.slice(1))), null, 'only 6, 9 or 12 pieces');
-  assert.equal(product(customKey([...nine.slice(1), 'krapow'])), null, 'only what fits in a box');
+  assert.equal(product(customKey([...nine.slice(1), notForBoxes.id])), null, 'only what fits in a box');
 });
 
 test('"fill it for me" keeps the chosen pieces and mixes the rest', () => {
-  const box = fillBox(['pia', null, 'pia', null, null, null, null, null, null], BUILD);
-  assert.equal(box.length, 9);
-  assert.equal(box[0] + box[2], 'piapia');
-  assert.equal(box.filter((id) => id === 'pia').length, 2);
-  assert.equal(new Set(box).size, 8);
-  assert.ok(product(customKey(box)));
+  const filled = fillBox(['b', null, 'b', null, null, null], ['a', 'b', 'c', 'd']);
+  assert.deepEqual(filled, ['b', 'a', 'b', 'c', 'd', 'a']);
 });
 
 test('a saved basket is checked before it is used', () => {
   assert.deepEqual(clean(null), []);
   assert.deepEqual(clean('x'), []);
-  assert.deepEqual(clean([{ key: 'item:chan', qty: 2 }, { key: 'item:gone', qty: 1 }, { key: 'item:tom', qty: -3 }, { key: 'box:party', qty: '4' }, null, { key: 'item:tom', qty: 1e9 }]), [
-    { key: 'item:chan', qty: 2 },
-    { key: 'item:tom', qty: 99 },
+  const [one, two] = [itemKey(a.id), itemKey(b.id)];
+  assert.deepEqual(clean([{ key: one, qty: 2 }, { key: 'item:gone', qty: 1 }, { key: two, qty: -3 }, { key: boxKey(box.id), qty: '4' }, null, { key: two, qty: 1e9 }]), [
+    { key: one, qty: 2 },
+    { key: two, qty: 99 },
   ]);
 });
 
 test('an item sold on some days cannot be picked up on another day', () => {
-  assert.equal(problem(itemKey('piak-pun'), '2027-01-17'), null);
-  assert.equal(problem(itemKey('piak-pun'), '2027-01-16'), 'otherDay');
-  assert.equal(problem(itemKey('chan'), '2027-01-16'), null);
-  assert.equal(problem(itemKey('look-chin'), '2027-01-16'), 'soldOut');
-  assert.equal(problem(boxKey('party'), '2027-01-16'), null);
-});
-
-test('a box contains the allergens of everything in it, and is unconfirmed when one item is', () => {
-  const items = (...ids: string[]) => ids.map((id) => findItem(id)!);
-  assert.deepEqual(allergensOf(items('chan', 'pia', 'med-khanun')), ['egg', 'gluten', 'sesame']);
-  assert.deepEqual(allergensOf(items('chan', 'tom')), []);
-  assert.equal(allergensOf(items('pia', 'sai-krok')), null);
+  a.days = ['2027-01-17'];
+  assert.equal(problem(itemKey(a.id), '2027-01-17'), null);
+  assert.equal(problem(itemKey(a.id), '2027-01-16'), 'otherDay');
+  assert.equal(problem(itemKey(a.id), null), null, 'no day chosen yet');
+  assert.equal(problem(itemKey(b.id), '2027-01-16'), null);
 });
 
 test('a box with a sold-out piece is sold out too', () => {
-  const pia = findItem('pia')!;
-  const own = customKey(['pia', 'chan', 'chan', 'chan', 'chan', 'chan']);
-  assert.equal(problem(boxKey('taster'), '2027-01-16'), null);
-  assert.equal(problem(own, '2027-01-16'), null);
-  pia.soldOut = true;
-  assert.equal(problem(boxKey('taster'), '2027-01-16'), 'soldOut');
-  assert.equal(problem(own, null), 'soldOut');
-  assert.equal(problem(boxKey('egg-free'), '2027-01-16'), null);
-  delete pia.soldOut;
+  const own = customKey(ids([a, a, a, a, a, b]));
+  for (const key of [itemKey(b.id), boxKey(box.id), own]) assert.equal(problem(key, '2027-01-16'), null);
+  b.soldOut = true;
+  boxItems(box)[0].soldOut = true;
+  for (const key of [itemKey(b.id), boxKey(box.id), own]) assert.equal(problem(key, null), 'soldOut');
+});
+
+test('a box contains the allergens of everything in it, and is unconfirmed when one item is', () => {
+  assert.deepEqual(allergensOf([{ ...a, allergens: ['gluten', 'egg'] }, { ...b, allergens: ['egg'] }, c]), ['egg', 'gluten']);
+  assert.deepEqual(allergensOf([a, b]), []);
+  assert.equal(allergensOf([{ ...a, allergens: ['egg'] }, { ...b, allergens: null }]), null);
 });
 
 test('prices are written the way each language reads them', () => {
@@ -107,21 +110,20 @@ test('dates match the approved drafts', () => {
 test('market days close after the last day to order, by the clock in Italy', () => {
   assert.equal(todayInItaly(new Date('2027-01-14T22:59:00Z')), '2027-01-14');
   assert.equal(todayInItaly(new Date('2027-01-14T23:01:00Z')), '2027-01-15');
-  assert.equal(upcoming(MARKETS, '2027-01-14').length, 4);
-  assert.equal(upcoming(MARKETS, '2027-01-15')[0].id, '2027-01-17');
-  assert.equal(upcoming(MARKETS, '2027-02-01').length, 0);
-  assert.deepEqual(bookable(MARKETS).map((m) => m.id), ['2027-01-16', '2027-01-17', '2027-01-24']);
+  const market = (id: string, orderBy: string, full = false): Market => ({ id, orderBy, full, kind: 'fair', opens: '9:00', closes: '13:00', place: null });
+  const markets = [market('2027-01-24', '2027-01-22'), market('2027-01-16', '2027-01-14'), market('2027-01-17', '2027-01-15', true)];
+  assert.deepEqual(ids(upcoming(markets, '2027-01-14')), ['2027-01-16', '2027-01-17', '2027-01-24']);
+  assert.deepEqual(ids(upcoming(markets, '2027-01-15')), ['2027-01-17', '2027-01-24']);
+  assert.deepEqual(ids(upcoming(markets, '2027-02-01')), []);
+  assert.deepEqual(ids(bookable(markets)), ['2027-01-24', '2027-01-16']);
 });
 
 test('search works in every language and with filters', () => {
-  const found = (f: Partial<typeof NO_FILTER>) => MENU.filter((i) => matches(i, { ...NO_FILTER, ...f })).map((i) => i.id);
-  assert.equal(found({}).length, 26);
-  assert.deepEqual(found({ query: 'ฝอยทอง' }), ['foi-thong']);
-  assert.deepEqual(found({ query: 'FOI  thong ' }), ['foi-thong']);
-  assert.deepEqual(found({ query: 'manioca' }), found({ query: 'cassava' }));
-  assert.ok(found({ query: 'cocco' }).length > 5);
-  assert.deepEqual(found({ query: 'zzz' }), []);
-  assert.equal(found({ category: 'snack' }).length, 7);
-  const eggFree = found({ eggFree: true });
-  assert.ok(eggFree.includes('chan') && !eggFree.includes('foi-thong') && !eggFree.includes('look-chin'), 'unknown allergens are never shown as egg-free');
+  const item = { ...a, name: 'Foi thong', nameTh: 'ฝอยทอง', text: { it: 'Tuorlo e caffè', th: 'ไข่แดงในน้ำเชื่อม', en: 'Egg yolk' }, category: 'sweet' as const };
+  const found = (filter: Partial<Filter>, changes: Partial<typeof item> = {}) => matches({ ...item, ...changes }, { ...NO_FILTER, ...filter });
+  for (const query of ['', 'ฝอยทอง', 'FOI  thong ', 'yolk foi', 'caffe', 'ไข่แดง']) assert.ok(found({ query }), query);
+  assert.ok(!found({ query: 'foi zzz' }));
+  assert.ok(found({ category: 'sweet' }) && !found({ category: 'snack' }));
+  assert.ok(found({ eggFree: true }, { allergens: ['gluten'] }) && !found({ eggFree: true }, { allergens: ['egg'] }));
+  assert.ok(!found({ eggFree: true }, { allergens: null }), 'unknown allergens are never shown as egg-free');
 });

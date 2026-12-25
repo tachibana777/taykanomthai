@@ -1,7 +1,8 @@
+// Checks the shop's own data: run it after changing a file in data/ or messages/.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { BOXES, BUILD, CUSTOM_PRICE, boxItems } from '../data/boxes.ts';
+import { BOXES, BUILD, boxItems } from '../data/boxes.ts';
 import { MARKETS } from '../data/markets.ts';
 import { MENU, findItem } from '../data/menu.ts';
 import { allergensOf } from '../lib/basket.ts';
@@ -11,10 +12,8 @@ const words = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(
 const flat = (o: object, at = ''): [string, string][] => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v] as [string, string]] : flat(v, `${at}${k}.`)));
 const THAI = /[\u0e00-\u0e7f]/;
 
-test('the menu has 12 items sold always and 14 sold on some days', () => {
-  assert.equal(new Set(MENU.map((i) => i.id)).size, 26);
-  assert.equal(MENU.filter((i) => i.days === 'always').length, 12);
-  assert.deepEqual(['sweet', 'snack', 'rice'].map((c) => MENU.filter((i) => i.category === c).length), [18, 7, 1]);
+test('every item, box and market day is there once', () => {
+  for (const list of [MENU, BOXES, MARKETS]) assert.deepEqual([...new Set(list.map((one) => one.id))], list.map((one) => one.id));
 });
 
 test('every item has words in three languages, a price and a photo', () => {
@@ -36,12 +35,10 @@ test('items sold on some days point to real market days', () => {
 test('boxes are full and hold only things that are always sold', () => {
   for (const box of BOXES) {
     assert.equal(box.pieces.length, box.size, box.id);
-    assert.equal(box.price, CUSTOM_PRICE[box.size], box.id);
     for (const id of box.pieces) assert.equal(findItem(id === 'chan-one' ? 'chan' : id)?.days, 'always', `${box.id} ${id}`);
   }
   for (const id of BUILD) assert.ok(findItem(id)?.days === 'always' && findItem(id)?.short, id);
-  const eggFree = BOXES.find((b) => b.id === 'egg-free')!;
-  assert.equal(allergensOf(boxItems(eggFree))?.includes('egg'), false, 'every piece is confirmed and without egg');
+  for (const box of BOXES) if (box.id === 'egg-free') assert.equal(allergensOf(boxItems(box))?.includes('egg'), false, 'every piece is confirmed and without egg');
 });
 
 test('the three languages have the same messages and the same blanks to fill', () => {
