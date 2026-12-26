@@ -65,6 +65,7 @@ function Languages() {
               locale={language}
               hrefLang={language}
               scroll={false}
+              prefetch={false}
               lang={language}
               aria-label={`${language.toUpperCase()} ${LANGUAGES[language]}`}
               aria-current={language === locale || undefined}

@@ -1,0 +1,70 @@
+/*
+ * The fonts are kept in the project, so the page looks the same without internet and in every older version.
+ * Each one has a Latin file and a Thai file: the browser loads the Thai file only for a page with Thai letters.
+ * Playpen Sans Thai (headings) comes in one weight only: 126 KB instead of 308 KB for all weights.
+ * fonts.ts says which files each language needs first.
+ */
+@font-face {
+  font-family: Playpen;
+  src: url('../fonts/playpen-sans-thai-800-latin.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playpen Thai';
+  src: url('../fonts/playpen-sans-thai-800-thai.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: Plex;
+  src: url('../fonts/plex-sans-thai-looped-400-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Plex;
+  src: url('../fonts/plex-sans-thai-looped-600-latin.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plex Thai';
+  src: url('../fonts/plex-sans-thai-looped-400-thai.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Plex Thai';
+  src: url('../fonts/plex-sans-thai-looped-600-thai.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+/* Arial stretched to the size of our fonts, so the page does not jump when they arrive */
+@font-face {
+  font-family: 'Playpen Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 800;
+  ascent-override: 125.1%;
+  descent-override: 35%;
+  line-gap-override: 0%;
+  size-adjust: 108.7%;
+}
+
+@font-face {
+  font-family: 'Plex Fallback';
+  src: local('Arial');
+  ascent-override: 110.35%;
+  descent-override: 52.8%;
+  line-gap-override: 0%;
+  size-adjust: 101.13%;
+}

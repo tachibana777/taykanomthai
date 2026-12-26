@@ -6,6 +6,7 @@ import { flushSync } from 'react-dom';
 import { MENU, type Category, type Item } from '@/data/menu';
 import { itemKey } from '@/lib/basket';
 import { NO_FILTER, matches } from '@/lib/search';
+import { onPhone } from '@/lib/sizes';
 import { Buy } from './Buy';
 import { Icon } from './Icon';
 import { Photo } from './Photo';
@@ -149,7 +150,7 @@ function Card({ item, className }: { item: Item; className: string }) {
   return (
     <li className={`group relative row-span-4 grid grid-rows-subgrid gap-y-2.5 sm:gap-y-3 ${className}`}>
       <div className="relative aspect-[169/150] overflow-hidden rounded-[20px] bg-leaf-100 sm:aspect-[250/206]">
-        <Photo id={item.id} sizes="(min-width: 80rem) 250px, (min-width: 64rem) 24vw, (min-width: 40rem) 32vw, 48vw" className={`transition-transform duration-300 motion-safe:group-hover:scale-104 ${item.soldOut ? 'opacity-45' : ''}`} />
+        <Photo id={item.id} sizes={`(min-width: 80rem) 250px, (min-width: 64rem) 24vw, (min-width: 40rem) 32vw, ${onPhone(44, 'vw')}`} className={`transition-transform duration-300 motion-safe:group-hover:scale-104 ${item.soldOut ? 'opacity-45' : ''}`} />
         {item.soldOut && <span className="absolute top-2.5 left-2.5 rounded-full bg-ink px-3 py-1 type-tiny text-paper">{t('soldOut')}</span>}
         <PriceTag cents={item.price} className="absolute bottom-2.5 left-2.5 ring-3 ring-paper" />
       </div>

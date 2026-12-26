@@ -61,7 +61,7 @@ export function Footer() {
           <ul className="hidden gap-3.5 sm:flex">
             {LOCALES.map((language) => (
               <li key={language} lang={language}>
-                <Link href="/" locale={language} hrefLang={language} className="-my-1 inline-block min-w-6 rounded py-1 text-center underline-offset-4 hover:underline">
+                <Link href="/" locale={language} hrefLang={language} prefetch={false} className="-my-1 inline-block min-w-6 rounded py-1 text-center underline-offset-4 hover:underline">
                   {LANGUAGES[language]}
                 </Link>
               </li>

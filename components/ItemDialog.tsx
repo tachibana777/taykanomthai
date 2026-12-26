@@ -5,6 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { findItem, type Item } from '@/data/menu';
 import { itemKey, soldOn } from '@/lib/basket';
 import { fullDay } from '@/lib/dates';
+import { onPhone } from '@/lib/sizes';
 import { Stepper } from './Buy';
 import { CloseButton, Dialog } from './Dialog';
 import { useMarkets } from './MarketDays';
@@ -41,7 +42,7 @@ function Details({ item }: { item: Item }) {
   return (
     <div className="max-h-[inherit] overflow-y-auto lg:grid lg:h-full lg:grid-cols-[470fr_670fr] lg:overflow-hidden">
       <div className="relative h-56 bg-leaf-100 sm:h-72 lg:h-full">
-        <Photo id={item.tall ? `${item.id}-tall` : item.id} sizes="(min-width: 64rem) 850px, 100vw" />
+        <Photo id={item.tall ? `${item.id}-tall` : item.id} sizes={`(min-width: 64rem) 828px, ${onPhone(100, 'vw')}`} />
         <CloseButton label={t('close')} onClick={closeItem} className="absolute top-3 right-3 lg:hidden" />
       </div>
       <div className="flex flex-col gap-4.5 px-(--side) pt-5 lg:h-full lg:justify-between lg:gap-4 lg:overflow-y-auto lg:px-10 lg:py-8.5">

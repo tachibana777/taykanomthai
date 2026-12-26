@@ -114,8 +114,8 @@
 
 @layer base {
   :root {
-    --display: var(--font-playpen-thai), var(--font-playpen), ui-rounded, sans-serif;
-    --text: var(--font-plex-thai), var(--font-plex), ui-sans-serif, sans-serif;
+    --display: 'Playpen Thai', Playpen, 'Playpen Fallback', ui-rounded, sans-serif;
+    --text: 'Plex Thai', Plex, 'Plex Fallback', ui-sans-serif, sans-serif;
     --side: 1.25rem;
     --ring: var(--color-purple-700);
     @variant sm {

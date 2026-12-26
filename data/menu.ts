@@ -206,9 +206,9 @@ const SOME_DAYS: Item[] = [
     portion: [3, 'log'], allergens: null, price: 500, days: ['2027-01-24'],
   },
   {
-    id: 'krapow', thaiName: 'Khao pad krapow khai dao', category: 'rice',
+    id: 'krapow', thaiName: 'Khao krapow khai dao', category: 'rice',
     name: { it: 'Riso al basilico con uovo fritto', th: 'ข้าวกะเพราไข่ดาว', en: 'Basil rice with fried egg' },
-    text: { it: 'Con carne macinata piccante e basilico sacro', th: 'ข้าวราดกะเพราสับรสจัด กับไข่ดาว', en: 'With spicy minced meat and holy basil' },
+    text: { it: 'Con carne macinata piccante e basilico sacro', th: 'ผัดกะเพราเนื้อสัตว์สับรสจัด ราดข้าวสวย', en: 'With spicy minced meat and holy basil' },
     portion: [1, 'plate'], allergens: null, price: 850, days: ['2027-01-24'],
   },
 ];

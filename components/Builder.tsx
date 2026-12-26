@@ -87,7 +87,7 @@ export function Builder() {
                     aria-label={t('removePiece', { name: nameOf(id), space: i + 1 })}
                     className="group relative block size-full overflow-hidden rounded-[14px] bg-leaf-100"
                   >
-                    <Photo id={id} sizes="(min-width: 64rem) 200px, 120px" />
+                    <Photo id={id} sizes="(min-width: 64rem) 192px, 120px" />
                     <span className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-paper text-ink opacity-85 group-hover:opacity-100">
                       <Icon name="x" size={14} />
                     </span>

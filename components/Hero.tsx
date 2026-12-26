@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { onPhone } from '@/lib/sizes';
 import { Icon } from './Icon';
 import { Photo } from './Photo';
 import { place } from './ui';
@@ -57,14 +58,14 @@ export function Hero() {
       </div>
 
       <div className="relative overflow-hidden bg-leaf-700">
-        <Image src="/images/brand/leaves.jpg" alt="" fill sizes="(min-width: 64rem) 50vw, 100vw" loading="eager" className="object-cover" />
+        <Image src="/images/brand/leaves.jpg" alt="" fill sizes={`(min-width: 64rem) 50vw, ${onPhone(100, 'vw')}`} loading="eager" className="object-cover" />
         <div aria-hidden="true" className="relative mx-auto aspect-[390/400] w-full max-w-[430px] lg:absolute lg:bottom-0 lg:left-1/2 lg:aspect-[620/752] lg:max-w-[620px] lg:-translate-x-1/2">
-          <Image src="/images/brand/parasol.png" alt="" width={1373} height={1372} sizes="(min-width: 64rem) 640px, 420px" loading="eager" {...parasol} className={`${parasol.className} max-w-none`} />
-          <Image src="/images/brand/mascot.png" alt="" width={880} height={1380} sizes="(min-width: 64rem) 414px, 262px" loading="eager" fetchPriority="high" {...mascot} />
-          <Image src="/images/brand/plumeria.png" alt="" width={600} height={600} sizes="86px" {...flower} />
+          <Image src="/images/brand/parasol.png" alt="" width={1373} height={1372} sizes={`(min-width: 64rem) 640px, ${onPhone(414)}`} loading="eager" {...parasol} className={`${parasol.className} max-w-none`} />
+          <Image src="/images/brand/mascot.png" alt="" width={880} height={1380} sizes={`(min-width: 64rem) 414px, ${onPhone(262)}`} loading="eager" fetchPriority="high" {...mascot} />
+          <Image src="/images/brand/plumeria.png" alt="" width={600} height={600} sizes="80px" {...flower} />
           {DISHES.map(({ id, className, style }) => (
             <span key={id} style={style} className={`${className} aspect-square overflow-hidden rounded-full border-4 border-paper bg-paper lg:border-6`}>
-              <Photo id={id} sizes="(min-width: 64rem) 204px, 126px" className="rounded-full" />
+              <Photo id={id} sizes="(min-width: 64rem) 192px, 126px" className="rounded-full" />
             </span>
           ))}
         </div>
