@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { SHOP } from '@/data/shop';
 import { count, problem, product, total, type Product } from '@/lib/basket';
 import { fullDay } from '@/lib/dates';
-import { itemNames, shortName } from '@/lib/names';
+import { shortName } from '@/lib/names';
 import { price } from '@/lib/money';
 import { Stepper } from './Buy';
 import { CloseButton, Dialog } from './Dialog';
@@ -22,10 +22,10 @@ function useWords() {
   return (thing: Product) => {
     if (thing.kind === 'item') {
       const [amount, unit] = thing.item.portion;
-      return { name: itemNames(thing.item, locale).name, detail: t(`Item.${unit}`, { count: amount }), picture: thing.item.id };
+      return { name: thing.item.name[locale], detail: t(`Item.${unit}`, { count: amount }), picture: thing.item.id };
     }
     if (thing.kind === 'box') return { name: t('Basket.box', { name: thing.box.name[locale] }), detail: t('Boxes.pieces', { count: thing.box.size }), picture: thing.box.pieces[0] };
-    const kinds = [...new Set(thing.pieces)].map((piece) => `${thing.pieces.filter((other) => other === piece).length}\u00a0${shortName(piece, locale)}`);
+    const kinds = [...new Set(thing.pieces)].map((piece) => `${thing.pieces.filter((other) => other === piece).length}\u00a0×\u00a0${shortName(piece, locale)}`);
     return { name: t('Builder.name'), detail: `${t('Boxes.pieces', { count: thing.size })}: ${kinds.join(', ')}`, picture: thing.pieces[0].id };
   };
 }

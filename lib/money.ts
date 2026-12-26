@@ -1,7 +1,7 @@
 import type { Locale } from './locale.ts';
 
-/** 1700 -> "€ 17,00" in Italian and Thai, "€17.00" in English. */
+/** 1700 -> "€ 17,00" in Italian, "€17.00" in Thai and English. */
 export function price(cents: number, locale: Locale): string {
   const amount = (cents / 100).toFixed(2);
-  return locale === 'en' ? `€${amount}` : `€\u00a0${amount.replace('.', ',')}`;
+  return locale === 'it' ? `€\u00a0${amount.replace('.', ',')}` : `€${amount}`;
 }

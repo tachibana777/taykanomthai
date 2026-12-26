@@ -3,7 +3,6 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import type { Allergen, Item } from '@/data/menu';
 import { allergensOf } from '@/lib/basket';
-import { accentLang } from '@/lib/locale';
 import { price } from '@/lib/money';
 
 const KINDS = {
@@ -36,15 +35,12 @@ export function PriceTag({ cents, size = 'small', className = '' }: { cents: num
   );
 }
 
-/** The heading of a section: a small line in another language, then the title. `children` sit on the right on a computer. */
+/** The heading of a section: a small coloured line, then the title. `children` sit on the right on a computer. */
 export function Heading({ id, accent, title, onDark, children }: { id: string; accent: string; title: string; onDark?: boolean; children?: ReactNode }) {
-  const locale = useLocale();
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
       <div>
-        <p lang={accentLang(locale)} className={`type-accent ${onDark ? 'text-yolk-400' : 'text-raspberry-500'}`}>
-          {accent}
-        </p>
+        <p className={`type-accent ${onDark ? 'text-yolk-400' : 'text-raspberry-500'}`}>{accent}</p>
         <h2 id={id} className="type-section sm:whitespace-pre-line">
           {title}
         </h2>

@@ -1,6 +1,5 @@
 import Image from 'next/image';
-import { useLocale, useTranslations } from 'next-intl';
-import { accentLang } from '@/lib/locale';
+import { useTranslations } from 'next-intl';
 import { Icon } from './Icon';
 import { Photo } from './Photo';
 import { place } from './ui';
@@ -19,7 +18,6 @@ const DISHES = [
 
 export function Hero() {
   const t = useTranslations('Hero');
-  const locale = useLocale();
   const parasol = at([-15, -28, 420], [-10, -46, 640]);
   const mascot = at([64, 26, 262], [98, 72, 414]);
   const flower = at(null, [24, 452, 86]);
@@ -31,9 +29,7 @@ export function Hero() {
     >
       <div className="wrap flex flex-col gap-4 pt-5 pb-6.5 lg:col-start-2 lg:justify-center lg:gap-6.5 lg:py-10 lg:pr-11 lg:pl-0">
         <div>
-          <p lang={accentLang(locale)} className="type-accent text-raspberry-500">
-            {t('accent')}
-          </p>
+          <p className="type-accent text-raspberry-500">{t('accent')}</p>
           <h1 id="top-title" className="type-hero whitespace-pre-line lg:mt-1.5">
             {t('title')}
           </h1>
@@ -85,7 +81,7 @@ function Entry({ href, title, text, className, arrow, children }: { href: string
   return (
     <a href={href} className={`flex min-h-[158px] flex-col-reverse justify-between overflow-hidden rounded-[22px] pt-3.5 pr-3 pb-3 pl-4 transition-[filter] hover:brightness-95 lg:rounded-3xl xl:min-h-[150px] xl:flex-row xl:items-center xl:gap-3 xl:py-6 xl:pr-6 xl:pl-6.5 ${className}`}>
       <span className="min-w-0">
-        <span className="block type-name lg:type-card">{title}</span>
+        <span className="block type-name text-balance lg:type-card">{title}</span>
         <span className="block type-small lg:type-body">{text}</span>
         <Icon name="right" size={22} className={`mt-2 hidden xl:block ${arrow}`} />
       </span>

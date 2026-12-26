@@ -6,7 +6,7 @@ import { BOXES, BUILD, boxItems } from '../data/boxes.ts';
 import { MARKETS } from '../data/markets.ts';
 import { MENU, findItem } from '../data/menu.ts';
 import { allergensOf } from '../lib/basket.ts';
-import { LOCALES } from '../lib/locale.ts';
+import { LOCALES, type Locale } from '../lib/locale.ts';
 
 const words = Object.fromEntries(LOCALES.map((l) => [l, JSON.parse(readFileSync(new URL(`../messages/${l}.json`, import.meta.url), 'utf8'))]));
 const flat = (o: object, at = ''): [string, string][] => Object.entries(o).flatMap(([k, v]) => (typeof v === 'string' ? [[at + k, v] as [string, string]] : flat(v, `${at}${k}.`)));
@@ -18,8 +18,8 @@ test('every item, box and market day is there once', () => {
 
 test('every item has words in three languages, a price and a photo', () => {
   for (const item of MENU) {
-    for (const l of LOCALES) assert.ok(item.text[l].trim(), `${item.id} ${l}`);
-    assert.ok(THAI.test(item.nameTh) && THAI.test(item.text.th) && !THAI.test(item.text.it + item.text.en + item.name), item.id);
+    for (const l of LOCALES) assert.ok(item.name[l].trim() && item.text[l].trim(), `${item.id} ${l}`);
+    assert.match(item.thaiName, /^[A-Z][a-z -]+$/i, item.id);
     assert.ok(Number.isInteger(item.price) && item.price > 0, item.id);
     // krapow is kept out of git until the shop says the photo is its own
     if (item.id !== 'krapow') assert.ok(existsSync(new URL(`../public/images/menu/${item.id}.jpg`, import.meta.url)), item.id);
@@ -51,10 +51,15 @@ test('the three languages have the same messages and the same blanks to fill', (
   }
 });
 
-test('the small line above a heading is in another language, everything else is not', () => {
-  for (const l of LOCALES)
-    for (const [key, text] of flat(words[l])) {
-      if (/accent$/i.test(key)) assert.equal(THAI.test(text), l !== 'th' , `${l} ${key}`);
-      else if (l !== 'th' && key !== 'Menu.searchHint') assert.ok(!THAI.test(text), `${l} ${key}`);
-    }
+test('every page is in one language only', () => {
+  /** Every text a page can show, without the shop's name and the {blanks} */
+  const shown = (l: Locale) =>
+    [...flat(words[l]), ...[...MENU, ...BOXES].flatMap(({ id, ...all }) => flat(Object.fromEntries(Object.entries(all).flatMap(([k, v]) => (v && typeof v === 'object' && l in v ? [[k, v[l as keyof typeof v]]] : []))), `${id}.`))]
+      .map(([key, text]) => [key, text.replaceAll('TAY KANOM THAI', '').replace(/\{\w+\}/g, '')] as const);
+  for (const [key, text] of shown('th')) assert.ok(!/[a-z]/i.test(text), `th ${key}: ${text}`);
+  for (const l of ['it', 'en'] as const) for (const [key, text] of shown(l)) assert.ok(!THAI.test(text), `${l} ${key}: ${text}`);
+  // The same text on both pages is a text that was not translated. These are the same word in both languages.
+  const english = new Map(shown('en'));
+  const same = shown('it').filter(([key, text]) => /[a-z]/i.test(text) && text === english.get(key)).map(([key]) => key);
+  assert.deepEqual(same, ['Footer.privacy']);
 });

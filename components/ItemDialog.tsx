@@ -5,7 +5,6 @@ import { useState, type ReactNode } from 'react';
 import { findItem, type Item } from '@/data/menu';
 import { itemKey, soldOn } from '@/lib/basket';
 import { fullDay } from '@/lib/dates';
-import { itemNames } from '@/lib/names';
 import { Stepper } from './Buy';
 import { CloseButton, Dialog } from './Dialog';
 import { useMarkets } from './MarketDays';
@@ -36,7 +35,7 @@ function Details({ item }: { item: Item }) {
   const [picked, setPicked] = useState(() => (days.find((market) => market.id === chosen?.id) ?? days[0])?.id);
   const day = days.find((market) => market.id === picked)?.id; // none when the picked day has closed since
   const [qty, setQty] = useState(1);
-  const { name, second, secondLang } = itemNames(item, locale);
+  const name = item.name[locale];
   const [amount, unit] = item.portion;
 
   return (
@@ -47,19 +46,16 @@ function Details({ item }: { item: Item }) {
       </div>
       <div className="flex flex-col gap-4.5 px-(--side) pt-5 lg:h-full lg:justify-between lg:gap-4 lg:overflow-y-auto lg:px-10 lg:py-8.5">
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <p lang={secondLang} className="type-accent text-raspberry-500">
-              {second}
-            </p>
-            <h2 id="item-title" className="type-section lg:type-title">
-              {name}
-            </h2>
-          </div>
+          <h2 id="item-title" className="type-section lg:type-title">
+            {name}
+          </h2>
           <CloseButton label={t('close')} onClick={closeItem} className="max-lg:hidden" />
         </div>
         <p className="type-body text-ink-soft">{(item.story ?? item.text)[locale]}</p>
 
         <dl>
+          {/* What the stall calls it, for visitors who do not read Thai */}
+          {locale !== 'th' && <Fact label={t('thaiName')}>{item.thaiName}</Fact>}
           <Fact label={t('portionLabel')}>{t('portionValue', { portion: t(unit, { count: amount }) })}</Fact>
           <Fact label={t('ingredients')}>{item.ingredients?.[locale] ?? t('toConfirm')}</Fact>
           <Fact label={t('allergens')} className={item.allergens?.length ? 'text-raspberry-600' : ''}>

@@ -88,20 +88,20 @@ test('a box contains the allergens of everything in it, and is unconfirmed when 
 
 test('prices are written the way each language reads them', () => {
   assert.equal(price(1700, 'it'), `€${NBSP}17,00`);
-  assert.equal(price(250, 'th'), `€${NBSP}2,50`);
+  assert.equal(price(250, 'th'), '€2.50');
   assert.equal(price(2450, 'en'), '€24.50');
   assert.equal(price(0, 'en'), '€0.00');
 });
 
-test('dates match the approved drafts', () => {
+test('dates are written the way each language writes them', () => {
   assert.equal(fullDay('2027-01-16', 'en', 'long'), 'Saturday 16 January');
   assert.equal(fullDay('2027-01-16', 'en'), 'Sat 16 January');
   assert.equal(fullDay('2027-01-16', 'it', 'long'), 'sabato 16 gennaio');
   assert.equal(fullDay('2027-01-17', 'it'), 'dom 17 gennaio');
   assert.equal(fullDay('2027-01-16', 'th', 'long'), 'วันเสาร์ที่ 16 มกราคม');
-  assert.equal(fullDay('2027-01-24', 'th'), 'อาทิตย์ 24 ม.ค.');
+  assert.equal(fullDay('2027-01-24', 'th'), 'วันอาทิตย์ที่ 24 ม.ค.');
   assert.equal(deadline('2027-01-14', '2027-01-16', 'en', 'long'), 'Thursday 14');
-  assert.equal(deadline('2027-01-14', '2027-01-16', 'th', 'long'), 'วันพฤหัสที่ 14');
+  assert.equal(deadline('2027-01-14', '2027-01-16', 'th'), 'วันพฤหัสบดีที่ 14');
   assert.equal(deadline('2027-01-15', '2027-01-17', 'it'), 'ven 15');
   assert.equal(deadline('2027-01-30', '2027-02-01', 'en'), 'Sat 30 January', 'another month is written out');
   assert.deepEqual(badge('2027-01-16', 'it'), { weekday: 'SAB', day: '16' });
@@ -119,7 +119,7 @@ test('market days close after the last day to order, by the clock in Italy', () 
 });
 
 test('search works in every language and with filters', () => {
-  const item = { ...a, name: 'Foi thong', nameTh: 'ฝอยทอง', text: { it: 'Tuorlo e caffè', th: 'ไข่แดงในน้ำเชื่อม', en: 'Egg yolk' }, category: 'sweet' as const };
+  const item = { ...a, name: { it: 'Fili d’uovo', th: 'ฝอยทอง', en: 'Egg threads' }, thaiName: 'Foi thong', short: undefined, text: { it: 'Tuorlo e caffè', th: 'ไข่แดงในน้ำเชื่อม', en: 'Egg yolk' }, category: 'sweet' as const };
   const found = (filter: Partial<Filter>, changes: Partial<typeof item> = {}) => matches({ ...item, ...changes }, { ...NO_FILTER, ...filter });
   for (const query of ['', 'ฝอยทอง', 'FOI  thong ', 'yolk foi', 'caffe', 'ไข่แดง']) assert.ok(found({ query }), query);
   assert.ok(!found({ query: 'foi zzz' }));

@@ -66,9 +66,6 @@
 @utility type-accent {
   font: 800 clamp(1.1875rem, 0.98rem + 0.857vw, 1.75rem) / 1.57 var(--display);
 }
-@utility type-accent-small {
-  font: 800 1.1875rem / 1.58 var(--display);
-}
 @utility type-lead {
   font: 400 clamp(1rem, 0.907rem + 0.381vw, 1.25rem) / 1.6 var(--text);
 }

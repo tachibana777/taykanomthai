@@ -5,8 +5,6 @@ import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { MENU, type Category, type Item } from '@/data/menu';
 import { itemKey } from '@/lib/basket';
-import { accentLang } from '@/lib/locale';
-import { itemNames } from '@/lib/names';
 import { NO_FILTER, matches } from '@/lib/search';
 import { Buy } from './Buy';
 import { Icon } from './Icon';
@@ -20,7 +18,6 @@ const SOME = MENU.filter((item) => item.days !== 'always');
 
 export function Menu() {
   const t = useTranslations('Menu');
-  const locale = useLocale();
   const [filter, setFilter] = useState(NO_FILTER);
   const section = useRef<HTMLElement>(null);
   // A phone starts with ten items and a "See all" button; a computer always shows everything.
@@ -37,12 +34,7 @@ export function Menu() {
     return (
       <div className="mt-6 lg:mt-11 lg:first-of-type:mt-9">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-x-10 gap-y-1 lg:mb-7">
-          <div>
-            <p lang={accentLang(locale)} className="type-label-small text-raspberry-600 lg:type-accent-small lg:text-raspberry-500">
-              {t(`${title}Accent`)}
-            </p>
-            <h3 className="type-card lg:type-title">{t(title)}</h3>
-          </div>
+          <h3 className="type-card lg:type-title">{t(title)}</h3>
           {title === 'some' && <p className="type-small text-ink-soft lg:type-lead">{t('someNote')}</p>}
         </div>
         <ul className="grid grid-cols-2 gap-x-3 gap-y-6.5 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 lg:gap-y-10 xl:grid-cols-5">
@@ -83,7 +75,6 @@ export function Menu() {
                 className="flex shrink-0 gap-2 rounded-full border-[1.5px] border-line px-4.5 py-2.5 type-label-small whitespace-nowrap hover:border-leaf-900 aria-pressed:border-leaf-900 aria-pressed:bg-leaf-900 aria-pressed:text-paper"
               >
                 {t(category)}
-                {category !== 'all' && t(`${category}Accent`) && <span lang="th">{t(`${category}Accent`)}</span>}
                 <span>{MENU.filter((item) => category === 'all' || item.category === category).length}</span>
               </button>
             ))}
@@ -138,7 +129,7 @@ export function Menu() {
 function Card({ item, className }: { item: Item; className: string }) {
   const t = useTranslations('Item');
   const locale = useLocale();
-  const { name, second, secondLang } = itemNames(item, locale);
+  const name = item.name[locale];
   const [amount, unit] = item.portion;
   const look = (word: 'notify' | 'seeDays') => (
     <button
@@ -163,9 +154,6 @@ function Card({ item, className }: { item: Item; className: string }) {
         <PriceTag cents={item.price} className="absolute bottom-2.5 left-2.5 ring-3 ring-paper" />
       </div>
       <div>
-        <p lang={secondLang} className="type-tiny text-raspberry-600 sm:type-label-small">
-          {second}
-        </p>
         <h4 className="type-name">
           {/* The whole card opens the item; the button below stays on top of it */}
           <button type="button" data-item={item.id} onClick={() => openItem(item.id)} className="text-left after:absolute after:inset-0 after:rounded-[20px] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">

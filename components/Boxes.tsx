@@ -1,7 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { BOXES, boxItems, type Box } from '@/data/boxes';
 import { boxKey, problem } from '@/lib/basket';
-import { boxNames } from '@/lib/names';
 import { Buy } from './Buy';
 import { Icon } from './Icon';
 import { Tray } from './Tray';
@@ -35,7 +34,7 @@ function BoxCard({ box }: { box: Box }) {
   const t = useTranslations('Boxes');
   const item = useTranslations('Item');
   const locale = useLocale();
-  const { name, second, secondLang } = boxNames(box, locale);
+  const name = box.name[locale];
   const pieces = t('pieces', { count: box.size });
   return (
     <li className="flex items-center gap-2.5 rounded-[20px] bg-paper px-2.5 py-3 sm:flex-col sm:items-stretch sm:gap-4 sm:rounded-3xl sm:p-5 xl:p-4 wide:p-5">
@@ -43,13 +42,10 @@ function BoxCard({ box }: { box: Box }) {
         <Tray box={box} />
       </div>
       <div className="flex min-w-0 grow flex-col">
-        <div className="flex items-center justify-between gap-3">
-          <p lang={secondLang} className="type-tiny text-raspberry-600 sm:type-label-small">
-            {second}
-          </p>
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="type-name sm:type-card">{name}</h3>
           <p className="shrink-0 type-tiny text-ink-soft sm:type-label-small">{pieces}</p>
         </div>
-        <h3 className="type-name sm:type-card">{name}</h3>
         <p className="type-small text-ink-soft sm:min-h-11">{box.contents[locale]}</p>
         <Allergens items={boxItems(box)} className="mt-1" />
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 sm:mt-auto sm:pt-4">

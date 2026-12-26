@@ -1,9 +1,11 @@
 {
   "Meta": {
-    "title": "TAY KANOM THAI: Thai sweets and snacks, made at home",
+    "title": "TAY KANOM THAI: homemade Thai sweets and snacks",
     "description": "Thai sweets and snacks, made at home. Choose a ready-made box, build your own or pick single pieces, and collect them at our market stall."
   },
-  "Draft": { "text": "Draft: all details, allergens included, are examples until the shop confirms them. Online orders aren’t open yet." },
+  "Draft": {
+    "text": "Draft: all details, allergens included, are examples until the shop confirms them. You can’t order online yet."
+  },
   "Notice": {
     "text": "Order by {deadline} for the market on {day}",
     "none": "The next market days are coming soon",
@@ -22,9 +24,9 @@
     "parties": "Parties"
   },
   "Hero": {
-    "accent": "ขนมไทยทำมือ จากครัวของต่าย",
+    "accent": "From Tay’s kitchen",
     "title": "Thailand,\none sweet\nat a time.",
-    "intro": "Foi thong, kanom chan, curry puffs: Thai sweets and snacks, made at home. Order online and pick them up at our market stall.",
+    "intro": "Golden egg threads, pandan layer cake, curry puffs: Thai sweets and snacks, made at home. Order online and pick them up at our market stall.",
     "boxesTitle": "Ready boxes",
     "boxesText": "6, 9 or 12 pieces",
     "buildTitle": "Build your own",
@@ -34,25 +36,25 @@
   },
   "Facts": {
     "homemade": "Homemade",
-    "homemadeText": "Handmade from our own recipes.",
+    "homemadeText": "All made by hand, from our own recipes.",
     "pieces": "Boxes or single pieces",
     "piecesText": "From one sweet to a party platter.",
-    "allergens": "Clear allergen info",
-    "allergensText": "Allergens are listed on every item.",
+    "allergens": "Allergens always listed",
+    "allergensText": "You’ll find them on every item.",
     "pickup": "Market pickup",
-    "pickupText": "Choose a day and your box will be waiting at the stall."
+    "pickupText": "Choose a day and your order will be waiting at the stall."
   },
   "Boxes": {
-    "accent": "กล่องจัดให้แล้ว",
+    "accent": "The easy choice",
     "title": "Ready-made boxes",
     "note": "Fixed price, and we choose what goes in.",
     "link": "Rather choose your own?",
     "pieces": "{count} pieces"
   },
   "Builder": {
-    "accent": "เลือกขนมใส่กล่องเอง",
+    "accent": "Just the way you like it",
     "title": "Build your\nown box",
-    "intro": "Choose a size, then tap what you like to fill the spaces.",
+    "intro": "Choose a size, then tap what you like to fill the box.",
     "size": "Size of the box",
     "choices": "What goes in the box",
     "yourBox": "Your box",
@@ -64,26 +66,21 @@
     "name": "Your own box"
   },
   "Menu": {
-    "accent": "เมนูทั้งหมด",
+    "accent": "Sweet and savoury",
     "title": "Full menu",
     "search": "Search the menu",
-    "searchHint": "Search: coconut, curry puff, ฝอยทอง",
+    "searchHint": "Search: coconut, pumpkin, pork",
     "categories": "Kinds of food",
     "all": "All",
     "sweet": "Sweets",
     "snack": "Savoury snacks",
     "rice": "Rice dishes",
-    "sweetAccent": "ขนมหวาน",
-    "snackAccent": "ของทานเล่น",
-    "riceAccent": "ข้าวจานเดียว",
     "eggFree": "Egg-free",
-    "alwaysAccent": "ขายประจำ",
     "always": "Always on the menu",
-    "someAccent": "ขายบางวัน",
     "some": "Some days only",
     "someNote": "Not at every market. Open an item to see its days.",
     "seeAll": "See all {count} items",
-    "found": "{count, plural, =0 {Nothing found} one {# item found} other {# items found}}",
+    "found": "{count, plural, one {# item found} other {# items found}}",
     "nothing": "Nothing found. Try another word.",
     "clear": "Show the whole menu"
   },
@@ -91,8 +88,8 @@
     "add": "Add",
     "addShort": "Add",
     "addName": "Add {name} to the basket",
-    "more": "One more {name}",
-    "less": "One less {name}",
+    "more": "One more: {name}",
+    "less": "One less: {name}",
     "seeDays": "See days",
     "soldOut": "Sold out",
     "notify": "Notify me",
@@ -124,30 +121,31 @@
     "portionValue": "{portion}, weight to add",
     "ingredients": "Ingredients",
     "allergens": "Allergens",
+    "thaiName": "Thai name",
     "storage": "Storage",
     "toConfirm": "To be confirmed by the shop",
     "days": "Available for pickup",
-    "noDays": "No market day to pick it up yet",
+    "noDays": "There’s no market day to pick it up yet",
     "addToBasket": "Add to basket",
     "close": "Close"
   },
   "Markets": {
-    "accent": "เจอกันที่ตลาด",
-    "title": "Where to pick up",
+    "accent": "See you at the market",
+    "title": "When and where to pick up",
     "choose": "Market day for your pickup",
     "saturday": "Saturday market",
     "sunday": "Sunday market",
     "fair": "Neighbourhood fair",
-    "hours": "{opens}–{closes}, {place}",
-    "placeUnknown": "location to add",
+    "hours": "{opens}–{closes},",
+    "placeUnknown": "place to be confirmed",
     "orderBy": "Order by {deadline}",
     "full": "Full",
     "none": "The next market days are coming soon.",
     "stall": "Our stall sign, with the name TAY KANOM THAI",
     "deliveryTitle": "Can’t make it?",
-    "deliveryText": "Enter your postcode (CAP) to see if and when we deliver in your area.",
-    "postcode": "Postcode (CAP)",
-    "postcodeHint": "5-digit CAP",
+    "deliveryText": "Enter your postcode to see if we deliver in your area.",
+    "postcode": "Postcode",
+    "postcodeHint": "5 digits",
     "check": "Check",
     "postcodeWrong": "Enter the 5 digits of your postcode.",
     "delivers": "Yes, we deliver to {postcode}. Message us on Facebook to choose the day.",
@@ -162,13 +160,13 @@
     "step4Text": "Show your order number: everything is ready."
   },
   "Party": {
-    "accent": "งานบุญ งานเลี้ยง งานออฟฟิศ",
+    "accent": "Birthdays, offices, ceremonies",
     "title": "Party platters",
     "text": "From 30 pieces. Tell us the date, how many people and what you like, and we’ll reply with a quote.",
     "button": "Ask for a quote"
   },
   "Faq": {
-    "accent": "ถามบ่อย",
+    "accent": "Before you order",
     "title": "Common questions",
     "keepQ": "How long does the food keep?",
     "keepA": "It depends on the item: shelf life and storage are shown on every item’s page.",
@@ -194,11 +192,11 @@
     "menu": "Full menu",
     "markets": "Markets and delivery",
     "allergens": "Allergens",
-    "questions": "Questions",
+    "questions": "Common questions",
     "terms": "Terms of sale",
     "privacy": "Privacy",
     "cookies": "Cookies",
-    "company": "TAY KANOM THAI, VAT number and address to add"
+    "company": "TAY KANOM THAI, VAT number and address to be added"
   },
   "Basket": {
     "title": "Your basket",
@@ -210,13 +208,13 @@
     "toMenu": "Go to the menu",
     "box": "{name} box",
     "each": "{price} each",
-    "added": "{name} is in your basket",
+    "added": "In your basket: {name}",
     "newDay": "pickup {day}",
     "when": "When will you pick up?",
     "otherDay": "Not sold on {day}. Choose another day or take it out.",
     "soldOut": "Sold out for now. Take it out to go on.",
     "total": "Total",
     "confirm": "Confirm your order",
-    "closed": "Online orders aren’t open yet. You can already try the menu and the basket."
+    "closed": "You can’t order online yet, but you can already try the menu and the basket."
   }
 }

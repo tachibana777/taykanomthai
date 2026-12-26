@@ -61,7 +61,10 @@ export function MarketChoice({ label }: { label: string }) {
             <span className="flex min-w-0 grow flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <span className={fade}>
                 <span className="block type-name">{t(market.kind)}</span>
-                <span className="block type-small text-ink-soft">{t('hours', { opens: market.opens, closes: market.closes, place: market.place ?? t('placeUnknown') })}</span>
+                <span className="block type-small text-ink-soft">
+                  {/* When there is no room for both, the place goes to the next line in one piece */}
+                  <span className="inline-block">{t('hours', { opens: market.opens, closes: market.closes })}</span> <span className="inline-block">{market.place ?? t('placeUnknown')}</span>
+                </span>
               </span>
               <span className={`shrink-0 type-label-small ${market.full ? 'text-raspberry-600' : 'text-leaf-700'}`}>
                 {market.full ? t('full') : t('orderBy', { deadline: deadline(market.orderBy, market.id, locale) })}
