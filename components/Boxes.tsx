@@ -33,6 +33,7 @@ export function Boxes() {
 function BoxCard({ box }: { box: Box }) {
   const t = useTranslations('Boxes');
   const item = useTranslations('Item');
+  const basket = useTranslations('Basket');
   const locale = useLocale();
   const name = box.name[locale];
   const pieces = t('pieces', { count: box.size });
@@ -50,7 +51,7 @@ function BoxCard({ box }: { box: Box }) {
         <Allergens items={boxItems(box)} className="mt-1" />
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 sm:mt-auto sm:pt-4">
           <PriceTag cents={box.price} size="both" />
-          {problem(boxKey(box.id), null) === 'soldOut' ? <span className="type-label-small">{item('soldOut')}</span> : <Buy product={boxKey(box.id)} name={name} kind="dark" compact className="max-[360px]:w-full" />}
+          {problem(boxKey(box.id), null) === 'soldOut' ? <span className="type-label-small">{item('soldOut')}</span> : <Buy product={boxKey(box.id)} name={basket('box', { name })} kind="dark" compact className="max-[360px]:w-full" />}
         </div>
       </div>
     </li>

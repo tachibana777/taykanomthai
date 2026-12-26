@@ -17,7 +17,7 @@ export const BOXES: Box[] = [
   {
     id: 'taster', size: 6, price: 1200,
     name: { it: 'Assaggio', th: 'กล่องลองชิม', en: 'Taster' },
-    contents: { it: 'Dolcetti dorati di fagioli mungo, dolce a strati al pandan, dolcetti ripieni', th: 'เม็ดขนุน ขนมชั้น ขนมเปี๊ยะ', en: 'Golden mung bean sweets, pandan layer cake, filled pastries' },
+    contents: { it: 'Dolcetti di fagioli mungo, dolce a strati al pandan, dolcetti ripieni', th: 'เม็ดขนุน ขนมชั้น ขนมเปี๊ยะ', en: 'Mung bean sweets, pandan layer cake, filled pastries' },
     pieces: ['med-khanun', 'chan-one', 'pia', 'pia', 'med-khanun', 'chan-one'],
   },
   {

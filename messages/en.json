@@ -8,7 +8,7 @@
   },
   "Notice": {
     "text": "Order by {deadline} for the market on {day}",
-    "none": "The next market days are coming soon",
+    "none": "New market dates coming soon",
     "link": "See market days"
   },
   "Nav": {
@@ -26,12 +26,12 @@
   "Hero": {
     "accent": "From Tay’s kitchen",
     "title": "Thailand,\none sweet\nat a time.",
-    "intro": "Golden egg threads, pandan layer cake, curry puffs: Thai sweets and snacks, made at home. Order online and pick them up at our market stall.",
-    "boxesTitle": "Ready boxes",
+    "intro": "Golden egg threads, pandan layer cake, curry puffs: Thai sweets and snacks, made at home. Order online and collect at our market stall.",
+    "boxesTitle": "Ready-\u2060made boxes",
     "boxesText": "6, 9 or 12 pieces",
     "buildTitle": "Build your own",
     "buildText": "Pick every piece",
-    "pickup": "Stall pickup",
+    "pickup": "Collect at the stall",
     "free": "Free"
   },
   "Facts": {
@@ -41,7 +41,7 @@
     "piecesText": "From one sweet to a party platter.",
     "allergens": "Allergens always listed",
     "allergensText": "You’ll find them on every item.",
-    "pickup": "Market pickup",
+    "pickup": "Collect at the market",
     "pickupText": "Choose a day and your order will be waiting at the stall."
   },
   "Boxes": {
@@ -97,11 +97,11 @@
     "piece": "{count, plural, one {# piece} other {# pieces}}",
     "portion": "{count, plural, one {# portion} other {# portions}}",
     "slice": "{count, plural, one {# slice} other {# slices}}",
-    "roll": "{count, plural, one {# roll} other {# rolls}}",
     "log": "{count, plural, one {# roll} other {# rolls}}",
     "plate": "{count, plural, one {# plate} other {# plates}}",
     "contains": "Contains {list}",
     "eggFree": "Egg-free",
+    "noAllergens": "None of the 14 allergens that must be declared",
     "unknown": "To be confirmed",
     "celery": "celery",
     "crustaceans": "crustaceans",
@@ -112,27 +112,27 @@
     "milk": "milk",
     "molluscs": "molluscs",
     "mustard": "mustard",
-    "nuts": "nuts",
+    "nuts": "tree nuts",
     "peanuts": "peanuts",
     "sesame": "sesame",
-    "soy": "soy",
+    "soy": "soya",
     "sulphites": "sulphites",
     "portionLabel": "Portion",
-    "portionValue": "{portion}, weight to add",
+    "portionValue": "{portion}, weight to be confirmed",
     "ingredients": "Ingredients",
     "allergens": "Allergens",
     "thaiName": "Thai name",
     "storage": "Storage",
     "toConfirm": "To be confirmed by the shop",
-    "days": "Available for pickup",
-    "noDays": "There’s no market day to pick it up yet",
+    "days": "Collection days",
+    "noDays": "There are no market days for this yet",
     "addToBasket": "Add to basket",
     "close": "Close"
   },
   "Markets": {
     "accent": "See you at the market",
-    "title": "When and where to pick up",
-    "choose": "Market day for your pickup",
+    "title": "When and where to collect",
+    "choose": "Market day to collect your order",
     "saturday": "Saturday market",
     "sunday": "Sunday market",
     "fair": "Neighbourhood fair",
@@ -140,10 +140,10 @@
     "placeUnknown": "place to be confirmed",
     "orderBy": "Order by {deadline}",
     "full": "Full",
-    "none": "The next market days are coming soon.",
+    "none": "New market dates coming soon.",
     "stall": "Our stall sign, with the name TAY KANOM THAI",
     "deliveryTitle": "Can’t make it?",
-    "deliveryText": "Enter your postcode to see if we deliver in your area.",
+    "deliveryText": "Enter your postcode to see if we deliver to your area.",
     "postcode": "Postcode",
     "postcodeHint": "5 digits",
     "check": "Check",
@@ -151,16 +151,16 @@
     "delivers": "Yes, we deliver to {postcode}. Message us on Facebook to choose the day.",
     "asks": "We can’t confirm delivery to {postcode} here yet. Message us on Facebook and we’ll tell you.",
     "step1": "Choose your food",
-    "step1Text": "A ready box, your own box or single pieces.",
+    "step1Text": "A ready-made box, your own box or single pieces.",
     "step2": "Choose the day",
     "step2Text": "See at once which markets still have room.",
     "step3": "Pay how you like",
-    "step3Text": "Online, or at the stall when you pick up.",
-    "step4": "Pick up",
+    "step3Text": "Online, or at the stall when you collect.",
+    "step4": "Collect",
     "step4Text": "Show your order number: everything is ready."
   },
   "Party": {
-    "accent": "Birthdays, offices, ceremonies",
+    "accent": "Birthdays, office parties, ceremonies",
     "title": "Party platters",
     "text": "From 30 pieces. Tell us the date, how many people and what you like, and we’ll reply with a quote.",
     "button": "Ask for a quote"
@@ -175,19 +175,19 @@
     "changeQ": "Can I change or cancel my order?",
     "changeA": "Yes, until the last day to order for your market. You’ll find it next to every market day.",
     "deliverQ": "Do you deliver?",
-    "deliverA": "Pickup at the stall is free. For home delivery, enter your postcode under “Can’t make it?” to see if we reach you."
+    "deliverA": "Collecting at the stall is free. For home delivery, enter your postcode under “Can’t make it?” to see if we deliver to you."
   },
   "Contact": {
     "title": "Talk to Tay",
     "text": "Orders, parties, allergies:\nmessage us on Facebook.",
-    "phone": "Orders, parties, allergies: message us on Facebook, {name}"
+    "phone": "Orders, parties, allergies: message us on Facebook. You’ll find us as {name}"
   },
   "Footer": {
     "tagline": "Homemade,\nwith love.",
     "shop": "Shop",
     "info": "Information",
     "legal": "Legal",
-    "boxes": "Ready boxes",
+    "boxes": "Ready-made boxes",
     "build": "Build your own",
     "menu": "Full menu",
     "markets": "Markets and delivery",
@@ -196,7 +196,7 @@
     "terms": "Terms of sale",
     "privacy": "Privacy",
     "cookies": "Cookies",
-    "company": "TAY KANOM THAI, VAT number and address to be added"
+    "company": "TAY KANOM THAI, VAT number and address to be confirmed"
   },
   "Basket": {
     "title": "Your basket",
@@ -209,10 +209,10 @@
     "box": "{name} box",
     "each": "{price} each",
     "added": "In your basket: {name}",
-    "newDay": "pickup {day}",
-    "when": "When will you pick up?",
-    "otherDay": "Not sold on {day}. Choose another day or take it out.",
-    "soldOut": "Sold out for now. Take it out to go on.",
+    "newDay": "collect on {day}",
+    "when": "When will you collect?",
+    "otherDay": "Not sold on {day}. Choose another day or remove it.",
+    "soldOut": "Sold out for now. Remove it to continue.",
     "total": "Total",
     "confirm": "Confirm your order",
     "closed": "You can’t order online yet, but you can already try the menu and the basket."

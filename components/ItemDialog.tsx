@@ -59,7 +59,7 @@ function Details({ item }: { item: Item }) {
           <Fact label={t('portionLabel')}>{t('portionValue', { portion: t(unit, { count: amount }) })}</Fact>
           <Fact label={t('ingredients')}>{item.ingredients?.[locale] ?? t('toConfirm')}</Fact>
           <Fact label={t('allergens')} className={item.allergens?.length ? 'text-raspberry-600' : ''}>
-            {item.allergens === null ? t('toConfirm') : item.allergens.length ? t('contains', { list: item.allergens.map((name) => t(name)).join(', ') }) : t('eggFree')}
+            {item.allergens === null ? t('toConfirm') : item.allergens.length ? t('contains', { list: item.allergens.map((name) => t(name)).join(', ') }) : t('noAllergens')}
           </Fact>
           <Fact label={t('storage')}>{t('toConfirm')}</Fact>
         </dl>

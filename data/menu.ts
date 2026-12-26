@@ -4,7 +4,7 @@ import type { Words } from '../lib/locale.ts';
 
 /** The 14 allergens that food sold in the EU has to declare (Regulation 1169/2011, Annex II) */
 export type Allergen = 'celery' | 'crustaceans' | 'egg' | 'fish' | 'gluten' | 'lupin' | 'milk' | 'molluscs' | 'mustard' | 'nuts' | 'peanuts' | 'sesame' | 'soy' | 'sulphites';
-export type Unit = 'piece' | 'portion' | 'slice' | 'roll' | 'log' | 'plate';
+export type Unit = 'piece' | 'portion' | 'slice' | 'log' | 'plate';
 export type Category = 'sweet' | 'snack' | 'rice';
 
 export type Item = {
@@ -47,7 +47,7 @@ const ALWAYS: Omit<Item, 'days'>[] = [
     id: 'tom', thaiName: 'Kanom tom', category: 'sweet',
     name: { it: 'Palline di riso al cocco', th: 'ขนมต้ม', en: 'Coconut rice balls' },
     short: { it: 'Palline al cocco', th: 'ขนมต้ม', en: 'Coconut balls' },
-    text: { it: 'Riso glutinoso, cocco e zucchero di palma', th: 'แป้งข้าวเหนียวไส้มะพร้าวกับน้ำตาลปี๊บ', en: 'Sticky rice with coconut and palm sugar' },
+    text: { it: 'Pasta di riso glutinoso ripiena di cocco e zucchero di palma', th: 'แป้งข้าวเหนียวไส้มะพร้าวกับน้ำตาลปี๊บ', en: 'Sticky rice dough filled with coconut and palm sugar' },
     portion: [3, 'piece'], allergens: [], price: 350,
   },
   {
@@ -66,9 +66,9 @@ const ALWAYS: Omit<Item, 'days'>[] = [
   },
   {
     id: 'pia', thaiName: 'Kanom pia', category: 'sweet', first: true,
-    name: { it: 'Dolcetto con fagioli mungo o taro', th: 'ขนมเปี๊ยะไส้ถั่ว ไส้เผือก', en: 'Mung bean or taro pastry' },
+    name: { it: 'Dolcetto ripieno di fagioli mungo o taro', th: 'ขนมเปี๊ยะไส้ถั่ว ไส้เผือก', en: 'Mung bean or taro pastry' },
     short: { it: 'Dolcetto ripieno', th: 'ขนมเปี๊ยะ', en: 'Filled pastry' },
-    text: { it: 'Tondo, cotto al forno, con un ripieno morbido', th: 'ขนมอบลูกกลม ไส้ถั่วหรือไส้เผือก', en: 'Round and baked, with a soft filling' },
+    text: { it: 'Tondo e morbido, cotto al forno', th: 'ขนมอบลูกกลม ไส้ถั่วหรือไส้เผือก', en: 'Round and baked, with a soft filling' },
     portion: [1, 'piece'], allergens: ['egg', 'gluten', 'sesame'], price: 250,
   },
   {
@@ -80,15 +80,15 @@ const ALWAYS: Omit<Item, 'days'>[] = [
   },
   {
     id: 'mo-kaeng', thaiName: 'Kanom mo kaeng', category: 'sweet',
-    name: { it: 'Crema di cocco al forno', th: 'ขนมหม้อแกง', en: 'Baked coconut custard' },
-    short: { it: 'Crema di cocco', th: 'หม้อแกง', en: 'Coconut custard' },
+    name: { it: 'Budino di cocco al forno', th: 'ขนมหม้อแกง', en: 'Baked coconut custard' },
+    short: { it: 'Budino di cocco', th: 'หม้อแกง', en: 'Coconut custard' },
     text: { it: 'Con uova e zucchero di palma', th: 'ไข่กับกะทิและน้ำตาลปี๊บ อบจนหอม', en: 'With eggs and palm sugar' },
     portion: [1, 'piece'], allergens: ['egg'], price: 300,
   },
   {
     id: 'med-khanun', thaiName: 'Med khanun', category: 'sweet', first: true, tall: true,
     name: { it: 'Dolcetti dorati di fagioli mungo', th: 'เม็ดขนุน', en: 'Golden mung bean sweets' },
-    short: { it: 'Dolcetti dorati', th: 'เม็ดขนุน', en: 'Mung bean sweets' },
+    short: { it: 'Dolcetti di fagioli mungo', th: 'เม็ดขนุน', en: 'Mung bean sweets' },
     text: { it: 'Pasta di fagioli mungo, lucida di tuorlo e sciroppo', th: 'ถั่วกวนชุบไข่แดง เคลือบน้ำเชื่อมเงาวาว', en: 'Mung bean paste in a glossy coat of egg yolk and syrup' },
     story: {
       it: 'In Thailandia si chiamano «semi di jackfruit», perché ne hanno la forma. Pasta liscia di fagioli mungo, passata nel tuorlo e cotta nello sciroppo finché non diventa lucida.',
@@ -160,7 +160,7 @@ const SOME_DAYS: Item[] = [
   {
     id: 'sai-sai', thaiName: 'Kanom sai sai', category: 'sweet', first: true,
     name: { it: 'Fagottino al cocco in foglia di banano', th: 'ขนมใส่ไส้', en: 'Coconut parcel in banana leaf' },
-    text: { it: 'Ripieno dolce di cocco in una crema morbida, al vapore', th: 'ไส้มะพร้าวในแป้งกะทินุ่ม ห่อใบตองนึ่ง', en: 'Sweet coconut filling in a soft cream, steamed' },
+    text: { it: 'Ripieno dolce in una pasta morbida al latte di cocco, al vapore', th: 'ไส้มะพร้าวในแป้งกะทินุ่ม ห่อใบตองนึ่ง', en: 'Sweet filling in a soft coconut-milk dough, steamed' },
     portion: [1, 'piece'], allergens: [], price: 200, days: ['2027-01-16', '2027-01-17'],
   },
   {
@@ -177,8 +177,8 @@ const SOME_DAYS: Item[] = [
   },
   {
     id: 'kheng', thaiName: 'Kanom kheng sai kem', category: 'sweet',
-    name: { it: 'Tortino salato di riso glutinoso', th: 'ขนมเข่งไส้เค็ม', en: 'Savoury sticky rice cake' },
-    text: { it: 'Con ripieno salato, in un cestino di foglia', th: 'แป้งข้าวเหนียวไส้เค็ม นึ่งในกระทงใบตอง', en: 'With a savoury filling, in a leaf cup' },
+    name: { it: 'Tortino di riso con ripieno salato', th: 'ขนมเข่งไส้เค็ม', en: 'Rice cake with savoury filling' },
+    text: { it: 'Riso glutinoso, al vapore in un cestino di foglia di banano', th: 'แป้งข้าวเหนียวไส้เค็ม นึ่งในกระทงใบตอง', en: 'Sticky rice dough, steamed in a banana-leaf cup' },
     portion: [1, 'piece'], allergens: null, price: 250, days: ['2027-01-17', '2027-01-24'],
   },
   {
@@ -195,20 +195,20 @@ const SOME_DAYS: Item[] = [
   },
   {
     id: 'moo-yor', thaiName: 'Moo yor', category: 'snack',
-    name: { it: 'Rotolo di maiale thailandese', th: 'หมูยอ', en: 'Thai pork roll' },
-    text: { it: 'Salume liscio e delicato, pronto da affettare', th: 'เนื้อเนียน หั่นกินได้เลย', en: 'Smooth pork sausage, ready to slice' },
+    name: { it: 'Rotolo di maiale thailandese', th: 'หมูยอ', en: 'Thai pork sausage' },
+    text: { it: 'Salume liscio e delicato, pronto da affettare', th: 'เนื้อเนียน หั่นกินได้เลย', en: 'Smooth and mild, ready to slice' },
     portion: [1, 'log'], allergens: null, price: 700, days: ['2027-01-16', '2027-01-17'],
   },
   {
     id: 'pla-sen', thaiName: 'Pla sen', category: 'snack',
-    name: { it: 'Rotoli di pesce dorati', th: 'ปลาเส้น', en: 'Golden fish rolls' },
-    text: { it: 'Da sgranocchiare o per la zuppa', th: 'เนื้อปลาสีทอง กินเล่นหรือใส่น้ำซุป', en: 'For snacking or for soup' },
-    portion: [3, 'roll'], allergens: null, price: 500, days: ['2027-01-24'],
+    name: { it: 'Rotoli di pesce thailandesi', th: 'ปลาเส้น', en: 'Thai fish cake rolls' },
+    text: { it: 'Dorati fuori, da sgranocchiare o per la zuppa', th: 'เนื้อปลาสีทอง กินเล่นหรือใส่น้ำซุป', en: 'Golden outside, for snacking or for soup' },
+    portion: [3, 'log'], allergens: null, price: 500, days: ['2027-01-24'],
   },
   {
-    id: 'krapow', thaiName: 'Pad krapow', category: 'rice',
+    id: 'krapow', thaiName: 'Khao pad krapow khai dao', category: 'rice',
     name: { it: 'Riso al basilico con uovo fritto', th: 'ข้าวกะเพราไข่ดาว', en: 'Basil rice with fried egg' },
-    text: { it: 'Con carne macinata piccante e basilico sacro', th: 'ข้าวราดผัดกะเพรารสจัด กับไข่ดาว', en: 'With spicy minced meat and holy basil' },
+    text: { it: 'Con carne macinata piccante e basilico sacro', th: 'ข้าวราดกะเพราสับรสจัด กับไข่ดาว', en: 'With spicy minced meat and holy basil' },
     portion: [1, 'plate'], allergens: null, price: 850, days: ['2027-01-24'],
   },
 ];

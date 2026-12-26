@@ -7,7 +7,7 @@
     "text": "Bozza: tutti i dati, allergeni compresi, sono esempi in attesa di conferma da parte del negozio. Non si può ancora ordinare online."
   },
   "Notice": {
-    "text": "Prenota entro {deadline} per il mercato di {day}",
+    "text": "Ordina entro {deadline} per il mercato di {day}",
     "none": "Le prossime date dei mercati arriveranno presto",
     "link": "Vedi il calendario"
   },
@@ -26,7 +26,7 @@
   "Hero": {
     "accent": "Dalla cucina di Tay",
     "title": "La Thailandia,\nun dolce\nalla volta.",
-    "intro": "Fili d’uovo dorati, palline di riso al cocco, sfogliatine al curry: dolci e stuzzichini thailandesi fatti in casa. Li ordini online e li ritiri al nostro banco al mercato.",
+    "intro": "Fili d’uovo dorati, dolce a strati al pandan e sfogliatine al curry: golosità thailandesi fatte in casa, dolci e salate. Le ordini online e le ritiri al nostro banco al mercato.",
     "boxesTitle": "Scatole pronte",
     "boxesText": "Da 6, 9 o 12 pezzi",
     "buildTitle": "Componi la tua",
@@ -58,7 +58,7 @@
     "size": "Misura della scatola",
     "choices": "Che cosa mettere nella scatola",
     "yourBox": "La tua scatola",
-    "progress": "{filled} pezzi su {size}",
+    "progress": "{filled} su {size} pezzi",
     "addPiece": "Metti {name} nella scatola",
     "removePiece": "Togli {name} dal posto {space}",
     "emptySpace": "Posto {space}, vuoto",
@@ -88,20 +88,20 @@
     "add": "Aggiungi",
     "addShort": "Aggiungi",
     "addName": "Aggiungi {name} al carrello",
-    "more": "Uno in più: {name}",
-    "less": "Uno in meno: {name}",
+    "more": "Aumenta la quantità: {name}",
+    "less": "Riduci la quantità: {name}",
     "seeDays": "Vedi i giorni",
     "soldOut": "Esaurito",
     "notify": "Avvisami",
-    "soldOutText": "Per ora è esaurito. Scrivici su Facebook e ti avvisiamo quando torna.",
+    "soldOutText": "Per ora questo prodotto è esaurito. Scrivici su Facebook e ti avvisiamo quando torna.",
     "piece": "{count, plural, one {# pezzo} other {# pezzi}}",
     "portion": "{count, plural, one {# porzione} other {# porzioni}}",
     "slice": "{count, plural, one {# fetta} other {# fette}}",
-    "roll": "{count, plural, one {# rotolo} other {# rotoli}}",
     "log": "{count, plural, one {# rotolo} other {# rotoli}}",
     "plate": "{count, plural, one {# piatto} other {# piatti}}",
     "contains": "Contiene {list}",
     "eggFree": "Senza uova",
+    "noAllergens": "Nessuno dei 14 allergeni da dichiarare",
     "unknown": "Da confermare",
     "celery": "sedano",
     "crustaceans": "crostacei",
@@ -118,14 +118,14 @@
     "soy": "soia",
     "sulphites": "solfiti",
     "portionLabel": "Porzione",
-    "portionValue": "{portion}, peso da inserire",
+    "portionValue": "{portion}, peso da confermare",
     "ingredients": "Ingredienti",
     "allergens": "Allergeni",
     "thaiName": "Nome thailandese",
     "storage": "Conservazione",
     "toConfirm": "In attesa di conferma dal negozio",
-    "days": "Disponibile per il ritiro",
-    "noDays": "Per ora non c’è un giorno di mercato per ritirarlo",
+    "days": "Giorni di ritiro",
+    "noDays": "Per ora non ci sono giorni di mercato per il ritiro",
     "addToBasket": "Aggiungi al carrello",
     "close": "Chiudi"
   },
@@ -160,7 +160,7 @@
     "step4Text": "Mostra il numero d’ordine: è tutto pronto."
   },
   "Party": {
-    "accent": "Compleanni, uffici, cerimonie",
+    "accent": "Compleanni, feste in ufficio, cerimonie",
     "title": "Vassoi per le tue feste",
     "text": "Da 30 pezzi in su. Scrivici data, numero di persone e gusti: ti rispondiamo con un preventivo.",
     "button": "Chiedi un preventivo"
@@ -180,7 +180,7 @@
   "Contact": {
     "title": "Parla con Tay",
     "text": "Ordini, feste, allergie:\nscrivici su Facebook.",
-    "phone": "Ordini, feste, allergie: scrivici su Facebook, {name}"
+    "phone": "Ordini, feste, allergie: scrivici su Facebook. Ci trovi come {name}"
   },
   "Footer": {
     "tagline": "Fatto in casa,\ncon amore.",
@@ -196,7 +196,7 @@
     "terms": "Condizioni di vendita",
     "privacy": "Privacy",
     "cookies": "Cookie",
-    "company": "TAY KANOM THAI, P. IVA e indirizzo da inserire"
+    "company": "TAY KANOM THAI, P. IVA e indirizzo da confermare"
   },
   "Basket": {
     "title": "Il tuo carrello",
