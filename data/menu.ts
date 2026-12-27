@@ -39,7 +39,7 @@ export type Item = {
 
 const ALWAYS: Omit<Item, 'days'>[] = [
   {
-    id: 'chan', thaiName: 'Kanom chan', category: 'sweet', first: true,
+    id: 'chan', thaiName: 'Kanom chan', also: 'torta', category: 'sweet', first: true,
     name: { it: 'Dolce a strati al pandan', th: 'ขนมชั้น', en: 'Pandan layer cake' },
     short: { it: 'Dolce a strati', th: 'ขนมชั้น', en: 'Layer cake' },
     text: { it: 'Strati morbidi di cocco e pandan, a forma di fiore', th: 'แป้งนุ่มเรียงชั้น หอมกะทิกับใบเตย พิมพ์รูปดอกไม้', en: 'Soft layers of coconut and pandan in flower shapes' },
@@ -74,7 +74,7 @@ const ALWAYS: Omit<Item, 'days'>[] = [
     portion: [1, 'piece'], allergens: ['egg', 'gluten', 'sesame'], price: 250,
   },
   {
-    id: 'man', thaiName: 'Kanom man sampalang', also: 'มันสัมปะหรัง tapioca', category: 'sweet',
+    id: 'man', thaiName: 'Kanom man sampalang', also: 'มันสัมปะหรัง tapioca torta', category: 'sweet',
     name: { it: 'Dolce di manioca', th: 'ขนมมันสำปะหลัง', en: 'Cassava cake' },
     short: { it: 'Dolce di manioca', th: 'ขนมมัน', en: 'Cassava cake' },
     text: { it: 'Morbido, passato nel cocco grattugiato', th: 'เนื้อนุ่ม คลุกมะพร้าวขูด', en: 'Soft, rolled in grated coconut' },
@@ -88,7 +88,7 @@ const ALWAYS: Omit<Item, 'days'>[] = [
     portion: [1, 'piece'], allergens: ['egg'], price: 300,
   },
   {
-    id: 'med-khanun', thaiName: 'Med khanun', category: 'sweet', first: true, tall: true,
+    id: 'med-khanun', thaiName: 'Med khanun', also: 'เมล็ดขนุน', category: 'sweet', first: true, tall: true,
     name: { it: 'Dolcetti dorati di fagioli mungo', th: 'เม็ดขนุน', en: 'Golden mung bean sweets' },
     short: { it: 'Dolcetti di fagioli mungo', th: 'เม็ดขนุน', en: 'Mung bean sweets' },
     text: { it: 'Pasta di fagioli mungo, lucida di tuorlo e sciroppo', th: 'ถั่วกวนชุบไข่แดง เคลือบน้ำเชื่อมเงาวาว', en: 'Mung bean paste in a glossy coat of egg yolk and syrup' },
@@ -115,7 +115,7 @@ const ALWAYS: Omit<Item, 'days'>[] = [
     portion: [1, 'piece'], allergens: ['gluten'], price: 250,
   },
   {
-    id: 'look-chin', thaiName: 'Look chin', category: 'snack', soldOut: true,
+    id: 'look-chin', thaiName: 'Look chin', also: 'polpette meat balls', category: 'snack', soldOut: true,
     name: { it: 'Polpettine thailandesi', th: 'ลูกชิ้น', en: 'Thai meatballs' },
     text: { it: 'Sode e fatte in casa, per la zuppa o la griglia', th: 'ทำเองเนื้อเด้ง ใส่น้ำซุปหรือย่างก็ได้', en: 'Bouncy and homemade, for soup or the grill' },
     portion: [10, 'piece'], allergens: null, price: 500,
@@ -184,7 +184,7 @@ const SOME_DAYS: Item[] = [
     portion: [1, 'piece'], allergens: null, price: 250, days: ['2027-01-17', '2027-01-24'],
   },
   {
-    id: 'jo-kai', thaiName: 'Jo kai tod', category: 'snack', first: true,
+    id: 'jo-kai', thaiName: 'Jo kai tod', also: 'หอยจ๊อ ฮ่อยจ๊อ', category: 'snack', first: true,
     name: { it: 'Involtini di pollo fritti', th: 'จ๊อไก่ทอด', en: 'Fried chicken rolls' },
     text: { it: 'Avvolti in una sfoglia croccante di tofu, con salsa', th: 'ไก่ห่อฟองเต้าหู้ทอดกรอบ พร้อมน้ำจิ้ม', en: 'Wrapped in crisp tofu skin, with dipping sauce' },
     portion: [5, 'piece'], allergens: null, price: 500, days: ['2027-01-16', '2027-01-24'],
@@ -208,7 +208,7 @@ const SOME_DAYS: Item[] = [
     portion: [3, 'log'], allergens: null, price: 500, days: ['2027-01-24'],
   },
   {
-    id: 'krapow', thaiName: 'Khao krapow khai dao', also: 'ผัดกะเพรา กะเพา pad krapao kaprao', category: 'rice',
+    id: 'krapow', thaiName: 'Khao krapow khai dao', also: 'ข้าวผัดกะเพรา กะเพา เผ็ด pad krapao kaprao', category: 'rice',
     name: { it: 'Riso al basilico con uovo fritto', th: 'ข้าวกะเพราไข่ดาว', en: 'Basil rice with fried egg' },
     text: { it: 'Con carne macinata piccante e basilico sacro', th: 'ผัดกะเพราเนื้อสัตว์สับรสจัด ราดข้าวสวย', en: 'With spicy minced meat and holy basil' },
     portion: [1, 'plate'], allergens: null, price: 850, days: ['2027-01-24'],
