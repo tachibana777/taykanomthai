@@ -14,6 +14,8 @@ export type Item = {
   name: Words;
   /** The Thai name in Latin letters. The search finds it, and the Italian and English pages show it in the item's window. */
   thaiName: string;
+  /** Other names people search for. Not shown on the page. */
+  also?: string;
   /** Short name for the "build your own box" buttons */
   short?: Words;
   text: Words;
@@ -72,7 +74,7 @@ const ALWAYS: Omit<Item, 'days'>[] = [
     portion: [1, 'piece'], allergens: ['egg', 'gluten', 'sesame'], price: 250,
   },
   {
-    id: 'man', thaiName: 'Kanom man sampalang', category: 'sweet',
+    id: 'man', thaiName: 'Kanom man sampalang', also: 'มันสัมปะหรัง tapioca', category: 'sweet',
     name: { it: 'Dolce di manioca', th: 'ขนมมันสำปะหลัง', en: 'Cassava cake' },
     short: { it: 'Dolce di manioca', th: 'ขนมมัน', en: 'Cassava cake' },
     text: { it: 'Morbido, passato nel cocco grattugiato', th: 'เนื้อนุ่ม คลุกมะพร้าวขูด', en: 'Soft, rolled in grated coconut' },
@@ -106,7 +108,7 @@ const ALWAYS: Omit<Item, 'days'>[] = [
     portion: [1, 'portion'], allergens: ['egg'], price: 350,
   },
   {
-    id: 'curry-puff', thaiName: 'Karipap', category: 'snack', first: true,
+    id: 'curry-puff', thaiName: 'Karipap', also: 'กะหรี่ปั๊บ กะหรี่ปั๊ป', category: 'snack', first: true,
     name: { it: 'Sfogliatina al curry', th: 'กะหรี่พัฟ', en: 'Curry puff' },
     short: { it: 'Sfogliatina al curry', th: 'กะหรี่พัฟ', en: 'Curry puff' },
     text: { it: 'Pasta croccante a spirale, con ripieno al curry', th: 'แป้งกรอบวนเป็นชั้น ไส้ผัดผงกะหรี่', en: 'Crisp spiral pastry with a curry filling' },
@@ -128,7 +130,7 @@ const ALWAYS: Omit<Item, 'days'>[] = [
 
 const SOME_DAYS: Item[] = [
   {
-    id: 'sangkaya-fak', thaiName: 'Sangkaya fak thong', category: 'sweet', first: true,
+    id: 'sangkaya-fak', thaiName: 'Sangkaya fak thong', also: 'ฟักทองสังขยา', category: 'sweet', first: true,
     name: { it: 'Zucca ripiena di crema', th: 'สังขยาฟักทอง', en: 'Custard-filled pumpkin' },
     text: { it: 'Zucca al vapore con crema di uova e cocco', th: 'ฟักทองนึ่งไส้สังขยาไข่กับกะทิ', en: 'Steamed pumpkin with egg and coconut custard' },
     portion: [1, 'slice'], allergens: ['egg'], price: 400, days: ['2027-01-16'],
@@ -158,7 +160,7 @@ const SOME_DAYS: Item[] = [
     portion: [2, 'piece'], allergens: [], price: 300, days: ['2027-01-24'],
   },
   {
-    id: 'sai-sai', thaiName: 'Kanom sai sai', category: 'sweet', first: true,
+    id: 'sai-sai', thaiName: 'Kanom sai sai', also: 'ขนมสอดไส้', category: 'sweet', first: true,
     name: { it: 'Fagottino al cocco in foglia di banano', th: 'ขนมใส่ไส้', en: 'Coconut parcel in banana leaf' },
     text: { it: 'Ripieno dolce in una pasta morbida al latte di cocco, al vapore', th: 'ไส้มะพร้าวในแป้งกะทินุ่ม ห่อใบตองนึ่ง', en: 'Sweet filling in a soft coconut-milk dough, steamed' },
     portion: [1, 'piece'], allergens: [], price: 200, days: ['2027-01-16', '2027-01-17'],
@@ -170,7 +172,7 @@ const SOME_DAYS: Item[] = [
     portion: [2, 'piece'], allergens: ['egg', 'gluten', 'milk'], price: 300, days: ['2027-01-24'],
   },
   {
-    id: 'sangkaya', thaiName: 'Khao niao sangkaya', category: 'sweet',
+    id: 'sangkaya', thaiName: 'Khao niao sangkaya', also: 'ข้าวเหนียวสังขยา', category: 'sweet',
     name: { it: 'Riso glutinoso con crema', th: 'ข้าวเหนียวหน้าสังขยาไข่', en: 'Sticky rice with custard' },
     text: { it: 'Riso dolce coperto di crema di uova e cocco', th: 'ข้าวเหนียวมูนหน้าสังขยาไข่กับกะทิ', en: 'Sweet rice topped with egg and coconut custard' },
     portion: [1, 'piece'], allergens: ['egg'], price: 350, days: ['2027-01-16'],
@@ -188,7 +190,7 @@ const SOME_DAYS: Item[] = [
     portion: [5, 'piece'], allergens: null, price: 500, days: ['2027-01-16', '2027-01-24'],
   },
   {
-    id: 'salapao', thaiName: 'Salapao moo sap', category: 'snack',
+    id: 'salapao', thaiName: 'Salapao moo sap', also: 'bao', category: 'snack',
     name: { it: 'Panino al vapore con maiale', th: 'ซาลาเปาหมูสับ', en: 'Steamed pork bun' },
     text: { it: 'Soffice, ripieno di carne di maiale macinata', th: 'แป้งนึ่งนุ่มฟู ไส้หมูสับ', en: 'Fluffy, filled with minced pork' },
     portion: [1, 'piece'], allergens: null, price: 300, days: ['2027-01-17'],
@@ -206,7 +208,7 @@ const SOME_DAYS: Item[] = [
     portion: [3, 'log'], allergens: null, price: 500, days: ['2027-01-24'],
   },
   {
-    id: 'krapow', thaiName: 'Khao krapow khai dao', category: 'rice',
+    id: 'krapow', thaiName: 'Khao krapow khai dao', also: 'ผัดกะเพรา กะเพา pad krapao kaprao', category: 'rice',
     name: { it: 'Riso al basilico con uovo fritto', th: 'ข้าวกะเพราไข่ดาว', en: 'Basil rice with fried egg' },
     text: { it: 'Con carne macinata piccante e basilico sacro', th: 'ผัดกะเพราเนื้อสัตว์สับรสจัด ราดข้าวสวย', en: 'With spicy minced meat and holy basil' },
     portion: [1, 'plate'], allergens: null, price: 850, days: ['2027-01-24'],

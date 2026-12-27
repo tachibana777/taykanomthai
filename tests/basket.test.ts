@@ -127,3 +127,10 @@ test('search works in every language and with filters', () => {
   assert.ok(found({ eggFree: true }, { allergens: ['gluten'] }) && !found({ eggFree: true }, { allergens: ['egg'] }));
   assert.ok(!found({ eggFree: true }, { allergens: null }), 'unknown allergens are never shown as egg-free');
 });
+
+test('search finds what people mean when they spell it differently', () => {
+  const item = { ...a, name: { it: 'Dolcetto d’uovo', th: 'กะหรี่พัฟไส้มันสำปะหลัง', en: 'Curry puff' }, thaiName: 'Kanom foi thong', also: 'กะหรี่ปั๊บ', category: 'sweet' as const };
+  const found = (query: string) => matches(item, { ...NO_FILTER, query });
+  for (const query of ['กระหรี่พัฟ', 'กะหรี่ปั๊บ', 'ขนมกะหรี่พัฟ', 'มันสัมปะหลัง', 'ไสมัน', 'Khanom foi tong', 'curry-puffs', "d'uovo", 'dolci', '…']) assert.ok(found(query), query);
+  for (const query of ['กุ้ง', 'curry chips', 'salati']) assert.ok(!found(query), query);
+});
