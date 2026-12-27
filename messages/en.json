@@ -216,5 +216,15 @@
     "total": "Total",
     "confirm": "Confirm your order",
     "closed": "You can’t order online yet, but you can already try the menu and the basket."
+  },
+  "Missing": {
+    "title": "This page doesn’t exist",
+    "text": "The address may be wrong, or the page may have moved.",
+    "home": "Go to the home page"
+  },
+  "Broken": {
+    "title": "Something went wrong",
+    "text": "Try loading the page again. Your basket is just as you left it.",
+    "reload": "Load the page again"
   }
 }

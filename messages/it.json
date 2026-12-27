@@ -216,5 +216,15 @@
     "total": "Totale",
     "confirm": "Conferma la prenotazione",
     "closed": "Non si può ancora ordinare online. Intanto puoi provare il menù e il carrello."
+  },
+  "Missing": {
+    "title": "Questa pagina non esiste",
+    "text": "Forse l’indirizzo è sbagliato, oppure la pagina è stata spostata.",
+    "home": "Vai alla pagina iniziale"
+  },
+  "Broken": {
+    "title": "Qualcosa è andato storto",
+    "text": "Prova a ricaricare la pagina: il tuo carrello è rimasto com’era.",
+    "reload": "Ricarica la pagina"
   }
 }

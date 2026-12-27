@@ -165,6 +165,9 @@
   section[id],
   footer[id] {
     scroll-margin-top: 0;
+    @variant sm {
+      scroll-margin-top: 4.25rem;
+    }
     @variant lg {
       scroll-margin-top: 5.5rem;
     }

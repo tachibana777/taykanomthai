@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { count, total } from '@/lib/basket';
 import { LANGUAGES, LOCALES } from '@/lib/locale';
@@ -15,6 +15,14 @@ const SECTIONS = ['boxes', 'build', 'menu', 'markets', 'parties'] as const;
 export function Header() {
   const t = useTranslations('Nav');
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  // A tap beside the open list closes it
+  useEffect(() => {
+    if (!open) return;
+    const tap = (event: PointerEvent) => header.current?.contains(event.target as Node) || setOpen(false);
+    document.addEventListener('pointerdown', tap);
+    return () => document.removeEventListener('pointerdown', tap);
+  }, [open]);
   const links = (className: string) =>
     SECTIONS.map((id) => (
       <li key={id}>
@@ -24,7 +32,8 @@ export function Header() {
       </li>
     ));
   return (
-    <header onKeyDown={(event) => event.key === 'Escape' && setOpen(false)} className="relative z-30 border-line bg-paper lg:sticky lg:top-0 lg:border-b">
+    // It stays in sight from the width where it carries the basket. A phone has the basket at the bottom of the screen.
+    <header ref={header} onKeyDown={(event) => event.key === 'Escape' && setOpen(false)} className="relative z-30 border-line bg-paper sm:sticky sm:top-0 sm:border-b">
       <div className="mx-auto flex h-17 max-w-[calc(82rem+2*var(--side))] items-center justify-between gap-3 pr-2 pl-3 min-[390px]:pr-3 min-[390px]:pl-4 sm:px-(--side) lg:h-22">
         <a href="#top" aria-label="TAY KANOM THAI" className="flex items-center gap-1.5 rounded-full lg:gap-3.5">
           <Image src="/images/brand/logo.png" alt="" width={64} height={64} className="size-10 min-[390px]:size-11 lg:size-16" />

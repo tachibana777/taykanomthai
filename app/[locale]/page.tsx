@@ -23,6 +23,7 @@ import { upcoming } from '@/lib/markets';
 
 // Made again when someone visits, at most once an hour, so a market day disappears once its last day to order has passed.
 export const revalidate = 3600;
+export const dynamicParams = false;
 
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);

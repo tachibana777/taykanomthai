@@ -68,7 +68,16 @@ function Drawer() {
           <div className="grid justify-items-start gap-4">
             <p className="type-card">{t('empty')}</p>
             <p className="type-body text-ink-soft">{t('emptyText')}</p>
-            <a href="#menu" onClick={closeBasket} className={button('dark', 'large')}>
+            <a
+              href="#menu"
+              onClick={(event) => {
+                event.preventDefault();
+                // The open basket is a step in the history (see Dialog). The menu comes once that step is gone.
+                window.addEventListener('popstate', () => setTimeout(() => location.assign('#menu')), { once: true });
+                closeBasket();
+              }}
+              className={button('dark', 'large')}
+            >
               {t('toMenu')}
             </a>
           </div>

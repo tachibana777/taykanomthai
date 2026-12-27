@@ -11,8 +11,8 @@ const nextConfig: NextConfig = {
     // Only the widths this page needs: every width is made once, when the first visitor asks for it, and then kept.
     imageSizes: [96, 160, 256, 384, 512],
     deviceSizes: [640, 828, 1200],
-    // Visitors keep a picture for a week. To show a new photo at once, give the file a new name.
-    minimumCacheTTL: 60 * 60 * 24 * 7,
+    // A picture is kept for a day, so a new photo with the old name soon reaches everybody. While developing: one minute.
+    minimumCacheTTL: process.env.NODE_ENV === 'development' ? 60 : 60 * 60 * 24,
   },
   experimental: {
     agentUpgrade: false,

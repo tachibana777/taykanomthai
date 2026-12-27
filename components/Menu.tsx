@@ -51,18 +51,29 @@ export function Menu() {
     <section ref={section} id="menu" aria-labelledby="menu-title" className="py-11 lg:py-24">
       <div className="wrap">
         <Heading id="menu-title" accent={t('accent')} title={t('title')}>
-          <label className="flex h-13 w-full items-center gap-3 rounded-full border-[1.5px] border-ink px-4.5 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-(--ring) sm:w-[400px] lg:h-13.5 lg:px-5">
-            <Icon name="search" size={22} className="shrink-0" />
-            <span className="sr-only">{t('search')}</span>
-            <input
-              type="search"
-              value={filter.query}
-              onChange={(event) => setFilter({ ...filter, query: event.target.value })}
-              placeholder={t('searchHint')}
-              autoComplete="off"
-              className="h-full w-full min-w-0 type-body outline-none placeholder:text-ink-soft"
-            />
-          </label>
+          <form
+            role="search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              // The items are found while typing, so on a phone the Search key only puts the keyboard away
+              if (matchMedia('(pointer: coarse)').matches) event.currentTarget.querySelector('input')?.blur();
+            }}
+            className="w-full sm:w-[400px]"
+          >
+            <label className="flex h-13 items-center gap-3 rounded-full border-[1.5px] border-ink px-4.5 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-(--ring) lg:h-13.5 lg:px-5">
+              <Icon name="search" size={22} className="shrink-0" />
+              <span className="sr-only">{t('search')}</span>
+              <input
+                type="search"
+                enterKeyHint="search"
+                value={filter.query}
+                onChange={(event) => setFilter({ ...filter, query: event.target.value })}
+                placeholder={t('searchHint')}
+                autoComplete="off"
+                className="h-full w-full min-w-0 type-body outline-none placeholder:text-ink-soft"
+              />
+            </label>
+          </form>
         </Heading>
 
         <div className="mt-4 flex flex-col gap-2 lg:mt-7 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
