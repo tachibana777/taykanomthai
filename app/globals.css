@@ -162,6 +162,7 @@
     outline: 3px solid var(--ring);
     outline-offset: 3px;
   }
+  main[id],
   section[id],
   footer[id] {
     scroll-margin-top: 0;

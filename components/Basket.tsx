@@ -12,6 +12,7 @@ import { CloseButton, Dialog } from './Dialog';
 import { Icon } from './Icon';
 import { MarketChoice, useMarkets } from './MarketDays';
 import { Photo } from './Photo';
+import { afterWindow } from './step';
 import { changeQuantity, closeBasket, hideAdded, openBasket, useShop } from './store';
 import { PriceTag, button } from './ui';
 
@@ -72,9 +73,8 @@ function Drawer() {
               href="#menu"
               onClick={(event) => {
                 event.preventDefault();
-                // The open basket is a step in the history (see Dialog). The menu comes once that step is gone.
-                window.addEventListener('popstate', () => setTimeout(() => location.assign('#menu')), { once: true });
                 closeBasket();
+                afterWindow(() => location.assign('#menu'));
               }}
               className={button('dark', 'large')}
             >

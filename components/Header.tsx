@@ -54,7 +54,7 @@ export function Header() {
           </button>
         </div>
       </div>
-      <nav id="sections" aria-label={t('label')} hidden={!open} className="absolute inset-x-0 top-full border-y border-line bg-paper py-2 shadow-lg xl:hidden">
+      <nav id="sections" aria-label={t('label')} hidden={!open} className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-y border-line bg-paper py-2 shadow-lg lg:max-h-[calc(100dvh-5.75rem)] xl:hidden">
         <ul className="wrap divide-y divide-line">{links('block py-3.5 type-name')}</ul>
       </nav>
     </header>
